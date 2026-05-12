@@ -8,6 +8,8 @@ export class NotificationsService implements OnModuleDestroy {
   private readonly logger = new Logger(NotificationsService.name);
   private connection?: ChannelModel;
   private channel?: Channel;
+  private connectingPromise?: Promise<Channel>;
+  private isShuttingDown = false;
   private readonly exchange: string;
 
   constructor(private readonly configService: ConfigService) {
@@ -28,6 +30,7 @@ export class NotificationsService implements OnModuleDestroy {
   }
 
   async onModuleDestroy(): Promise<void> {
+    this.isShuttingDown = true;
     await this.channel?.close().catch(() => undefined);
     await this.connection?.close().catch(() => undefined);
   }
@@ -37,15 +40,58 @@ export class NotificationsService implements OnModuleDestroy {
       return this.channel;
     }
 
-    this.connection = await connect(
+    if (!this.connectingPromise) {
+      this.connectingPromise = this.connectChannel().finally(() => {
+        this.connectingPromise = undefined;
+      });
+    }
+
+    return this.connectingPromise;
+  }
+
+  private async connectChannel(): Promise<Channel> {
+    const connection = await connect(
       this.configService.getOrThrow<string>('rabbitmq.url'),
     );
-    this.channel = await this.connection.createChannel();
-    await this.channel.assertExchange(this.exchange, 'topic', {
+    const channel = await connection.createChannel();
+
+    connection.on('error', (error) => {
+      this.logger.error('RabbitMQ connection error', error);
+    });
+    connection.on('close', () => {
+      this.logger.warn('RabbitMQ connection closed');
+      this.clearConnection(connection, channel);
+    });
+    channel.on('error', (error) => {
+      this.logger.error('RabbitMQ channel error', error);
+    });
+    channel.on('close', () => {
+      this.logger.warn('RabbitMQ channel closed');
+      this.clearConnection(connection, channel);
+    });
+
+    await channel.assertExchange(this.exchange, 'topic', {
       durable: true,
     });
 
+    this.connection = connection;
+    this.channel = channel;
+
     this.logger.log(`Connected to RabbitMQ exchange ${this.exchange}`);
-    return this.channel;
+    return channel;
+  }
+
+  private clearConnection(connection: ChannelModel, channel: Channel): void {
+    if (this.isShuttingDown) {
+      return;
+    }
+
+    if (this.channel === channel) {
+      this.channel = undefined;
+    }
+
+    if (this.connection === connection) {
+      this.connection = undefined;
+    }
   }
 }

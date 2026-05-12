@@ -76,15 +76,15 @@ export class CmsUsersService implements OnModuleInit {
   async listCmsUsers() {
     return this.cmsUserModel
       .find()
-      .select('-passwordHash')
+      .select('-passwordHash -refreshTokenHash')
       .sort({ createdAt: -1 });
   }
 
   private async seedInitialAdministrator(): Promise<void> {
-    const email = this.configService.get<string>('CMS_ADMIN_EMAIL');
-    const password = this.configService.get<string>('CMS_ADMIN_PASSWORD');
+    const email = this.configService.get<string>('cms.adminEmail');
+    const password = this.configService.get<string>('cms.adminPassword');
     const fullName =
-      this.configService.get<string>('CMS_ADMIN_FULL_NAME') ??
+      this.configService.get<string>('cms.adminFullName') ??
       'System Administrator';
 
     if (!email || !password) {

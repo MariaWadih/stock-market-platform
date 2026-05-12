@@ -35,7 +35,7 @@ export class StocksController {
 
   @Get('cms/stocks')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(CmsRole.Administrator, CmsRole.Analyst, CmsRole.SupportAgent)
+  @Roles(CmsRole.Administrator, CmsRole.Analyst)
   listAllStocksForCms() {
     return this.stocksService.listAllStocksForCms();
   }
@@ -47,7 +47,7 @@ export class StocksController {
 
   @Get('cms/stocks/:id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(CmsRole.Administrator, CmsRole.Analyst, CmsRole.SupportAgent)
+  @Roles(CmsRole.Administrator, CmsRole.Analyst)
   getStockForCms(@Param('id', ObjectIdPipe) id: string) {
     return this.stocksService.getStockForCms(id);
   }

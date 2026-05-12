@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument } from 'mongoose';
 import { OtpPurpose } from '../../common/enums/otp-purpose.enum';
 
 export type OtpDocument = HydratedDocument<Otp>;
@@ -20,12 +20,6 @@ export class Otp {
 
   @Prop()
   consumedAt?: Date;
-
-  @Prop({ default: 0 })
-  attempts!: number;
-
-  @Prop({ type: Types.ObjectId, ref: 'Member' })
-  memberId?: Types.ObjectId;
 }
 
 export const OtpSchema = SchemaFactory.createForClass(Otp);

@@ -1,4 +1,9 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  ForbiddenException,
+  Injectable,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
 import { ROLES_KEY } from '../decorators/roles.decorator';
@@ -23,6 +28,12 @@ export class RolesGuard implements CanActivate {
 
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const user = request.user;
+
+    if (user?.type === 'cms' && user.mustChangePassword) {
+      throw new ForbiddenException(
+        'CMS password must be changed before accessing this resource',
+      );
+    }
 
     return (
       user?.type === 'cms' &&

@@ -10,6 +10,7 @@
         "nationalId": "string, required, unique",
         "dateOfBirth": "date, required",
         "passwordHash": "string, optional",
+        "refreshTokenHash": "string, optional",
         "isEmailVerified": "boolean, default false",
         "identityVerificationStatus": "pending | approved | rejected, default pending",
         "status": "active | suspended, default active",
@@ -34,6 +35,7 @@
         "email": "string, required, lowercase, unique",
         "role": "administrator | analyst | support_agent, required",
         "passwordHash": "string, required",
+        "refreshTokenHash": "string, optional",
         "mustChangePassword": "boolean, default true",
         "isActive": "boolean, default true",
         "createdAt": "date",
@@ -166,6 +168,27 @@
         { "createdAt": -1, "memberId": 1 }
       ]
     },
+    "closedtrades": {
+      "description": "Logged sell executions with realized profit or loss.",
+      "fields": {
+        "memberId": "ObjectId ref Member, required",
+        "stockId": "ObjectId ref Stock, required",
+        "orderId": "ObjectId ref Order, required, unique",
+        "ticker": "string, required",
+        "quantity": "number, required, min 0",
+        "averagePurchasePrice": "number, required, min 0",
+        "sellPrice": "number, required, min 0",
+        "totalValue": "number, required, min 0",
+        "realizedProfitLoss": "number, required",
+        "createdAt": "date",
+        "updatedAt": "date"
+      },
+      "indexes": [
+        { "memberId": 1, "createdAt": -1 },
+        { "stockId": 1, "createdAt": -1 },
+        { "orderId": 1, "unique": true }
+      ]
+    },
     "portfoliopositions": {
       "description": "Open member stock positions.",
       "fields": {
@@ -238,8 +261,6 @@
         "codeHash": "string, required",
         "expiresAt": "date, required, TTL index",
         "consumedAt": "date, optional",
-        "attempts": "number, default 0",
-        "memberId": "ObjectId ref Member, optional",
         "createdAt": "date",
         "updatedAt": "date"
       },

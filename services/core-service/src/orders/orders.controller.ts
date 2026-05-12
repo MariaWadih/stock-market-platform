@@ -24,4 +24,9 @@ export class OrdersController {
   listMyOrders(@CurrentUser() user: AuthenticatedUser) {
     return this.ordersService.listMyOrders(user);
   }
+
+  @Get('closed-trades')
+  listMyClosedTrades(@CurrentUser() user: AuthenticatedUser) {
+    return this.ordersService.listMyClosedTrades(user);
+  }
 }

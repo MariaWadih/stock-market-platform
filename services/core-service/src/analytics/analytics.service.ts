@@ -50,7 +50,6 @@ interface AumAggregationResult {
 export interface ActiveMemberResult {
   memberId: Types.ObjectId;
   displayName?: string;
-  email?: string;
   tradeCount: number;
 }
 
@@ -216,7 +215,6 @@ export class AnalyticsService {
             _id: 0,
             memberId: '$_id',
             displayName: '$member.fullName',
-            email: '$member.email',
             tradeCount: 1,
           },
         },

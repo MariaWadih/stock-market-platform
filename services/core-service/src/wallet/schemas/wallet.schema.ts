@@ -8,7 +8,7 @@ export class Wallet {
   @Prop({ required: true, type: Types.ObjectId, ref: 'Member' })
   memberId!: Types.ObjectId;
 
-  @Prop({ required: true, default: 0, min: 0 })
+  @Prop({ required: true, default: 0 })
   balance!: number;
 
   @Prop()

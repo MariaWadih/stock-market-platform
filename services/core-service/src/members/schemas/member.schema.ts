@@ -28,6 +28,9 @@ export class Member {
   @Prop()
   passwordHash?: string;
 
+  @Prop()
+  refreshTokenHash?: string;
+
   @Prop({ default: false })
   isEmailVerified!: boolean;
 

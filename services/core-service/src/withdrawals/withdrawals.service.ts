@@ -63,11 +63,23 @@ export class WithdrawalsService {
       );
     }
 
-    return this.withdrawalRequestModel.create({
+    const request = await this.withdrawalRequestModel.create({
       memberId,
       amount: dto.amount,
       status: WithdrawalStatus.Pending,
     });
+
+    await this.walletTransactionModel.create({
+      memberId,
+      walletId: wallet._id,
+      type: TransactionType.Withdrawal,
+      status: TransactionStatus.Pending,
+      amount: dto.amount,
+      withdrawalRequestId: request._id,
+      description: 'Withdrawal requested',
+    });
+
+    return request;
   }
 
   async listMyWithdrawalRequests(user: AuthenticatedUser) {
@@ -78,10 +90,11 @@ export class WithdrawalsService {
       .sort({ createdAt: -1 });
   }
 
-  async listPendingForCms() {
+  async listForCms(status?: WithdrawalStatus) {
+    const filter = status ? { status } : {};
     const requests = await this.withdrawalRequestModel
-      .find({ status: WithdrawalStatus.Pending })
-      .sort({ createdAt: 1 })
+      .find(filter)
+      .sort({ createdAt: -1 })
       .lean();
     const memberIds = requests.map((request) => request.memberId);
     const [members, wallets] = await Promise.all([
@@ -134,15 +147,20 @@ export class WithdrawalsService {
     request.reviewedAt = new Date();
     await request.save();
 
-    await this.walletTransactionModel.create({
-      memberId: request.memberId,
-      walletId: wallet._id,
-      type: TransactionType.Withdrawal,
-      status: TransactionStatus.Completed,
-      amount: request.amount,
-      withdrawalRequestId: request._id,
-      description: 'Withdrawal approved',
-    });
+    await this.walletTransactionModel.updateOne(
+      {
+        withdrawalRequestId: request._id,
+        type: TransactionType.Withdrawal,
+      },
+      {
+        $set: {
+          walletId: wallet._id,
+          status: TransactionStatus.Completed,
+          description: 'Withdrawal approved',
+        },
+      },
+      { upsert: false },
+    );
     await this.publishWithdrawalReviewed(request.memberId, {
       status: 'approved',
       amount: request.amount,
@@ -174,6 +192,19 @@ export class WithdrawalsService {
     request.reviewedAt = new Date();
     request.rejectionReason = dto.reason;
     await request.save();
+    await this.walletTransactionModel.updateOne(
+      {
+        withdrawalRequestId: request._id,
+        type: TransactionType.Withdrawal,
+      },
+      {
+        $set: {
+          status: TransactionStatus.Rejected,
+          description: `Withdrawal rejected: ${dto.reason}`,
+        },
+      },
+      { upsert: false },
+    );
     await this.publishWithdrawalReviewed(request.memberId, {
       status: 'rejected',
       amount: request.amount,
