@@ -5,6 +5,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
@@ -14,6 +15,7 @@ import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../common/guards/roles.guard';
 import { ObjectIdPipe } from '../common/pipes/object-id.pipe';
 import type { AuthenticatedUser } from '../common/types/authenticated-user';
+import { WithdrawalStatus } from '../common/enums/withdrawal-status.enum';
 import { CreateWithdrawalDto } from './dto/create-withdrawal.dto';
 import { RejectWithdrawalDto } from './dto/reject-withdrawal.dto';
 import { WithdrawalsService } from './withdrawals.service';
@@ -38,8 +40,8 @@ export class WithdrawalsController {
 
   @Get('cms/withdrawals')
   @Roles(CmsRole.Administrator, CmsRole.SupportAgent)
-  listPendingForCms() {
-    return this.withdrawalsService.listPendingForCms();
+  listForCms(@Query('status') status?: WithdrawalStatus) {
+    return this.withdrawalsService.listForCms(status);
   }
 
   @Patch('cms/withdrawals/:id/approve')

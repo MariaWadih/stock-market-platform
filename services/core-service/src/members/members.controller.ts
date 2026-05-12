@@ -6,8 +6,8 @@ import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../common/guards/roles.guard';
 import { ObjectIdPipe } from '../common/pipes/object-id.pipe';
 import type { AuthenticatedUser } from '../common/types/authenticated-user';
+import { MemberStatusActionDto } from './dto/member-status-action.dto';
 import { ReviewIdentityDto } from './dto/review-identity.dto';
-import { SuspendMemberDto } from './dto/suspend-member.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { MembersService } from './members.service';
 
@@ -35,6 +35,12 @@ export class MembersController {
     return this.membersService.listMembers();
   }
 
+  @Get('cms/members/:id')
+  @Roles(CmsRole.Administrator, CmsRole.Analyst, CmsRole.SupportAgent)
+  getMember(@Param('id', ObjectIdPipe) id: string) {
+    return this.membersService.getMember(id);
+  }
+
   @Patch('cms/members/:id/identity')
   @Roles(CmsRole.Administrator, CmsRole.SupportAgent)
   reviewIdentity(
@@ -49,7 +55,7 @@ export class MembersController {
   suspendMember(
     @Param('id', ObjectIdPipe) id: string,
     @CurrentUser() user: AuthenticatedUser,
-    @Body() dto: SuspendMemberDto,
+    @Body() dto: MemberStatusActionDto,
   ) {
     return this.membersService.suspendMember(id, user, dto);
   }
@@ -59,7 +65,7 @@ export class MembersController {
   reinstateMember(
     @Param('id', ObjectIdPipe) id: string,
     @CurrentUser() user: AuthenticatedUser,
-    @Body() dto: SuspendMemberDto,
+    @Body() dto: MemberStatusActionDto,
   ) {
     return this.membersService.reinstateMember(id, user, dto);
   }

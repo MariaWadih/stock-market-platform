@@ -7,4 +7,5 @@ export interface AuthenticatedUser {
   email: string;
   type: AuthenticatedUserType;
   role?: CmsRole;
+  mustChangePassword?: boolean;
 }

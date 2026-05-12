@@ -37,6 +37,26 @@ class CoreEnvironmentVariables {
   @Min(1)
   REDIS_TTL_SECONDS = 300;
 
+  @Type(() => Number)
+  @IsInt()
+  @Min(1000)
+  RATE_LIMIT_WINDOW_MS = 60000;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  RATE_LIMIT_MAX_REQUESTS = 120;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1000)
+  AUTH_RATE_LIMIT_WINDOW_MS = 60000;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  AUTH_RATE_LIMIT_MAX_REQUESTS = 10;
+
   @IsString()
   @IsNotEmpty()
   RABBITMQ_URL!: string;
@@ -77,16 +97,6 @@ class CoreEnvironmentVariables {
   @Type(() => Number)
   @IsInt()
   @Min(1)
-  AUTH_THROTTLE_TTL_MS = 60000;
-
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  AUTH_THROTTLE_LIMIT = 10;
-
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
   OTP_TTL_MINUTES = 10;
 
   @Type(() => Number)
@@ -104,11 +114,11 @@ class CoreEnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  STRIPE_SUCCESS_URL = 'http://localhost:8080/wallet';
+  STRIPE_SUCCESS_URL = 'http://localhost:3000/wallet';
 
   @IsString()
   @IsOptional()
-  STRIPE_CANCEL_URL = 'http://localhost:8080/wallet';
+  STRIPE_CANCEL_URL = 'http://localhost:3000/wallet';
 }
 
 export function validateEnvironment(
