@@ -84,6 +84,13 @@ export class WalletController {
     return this.walletService.listMemberTransactionsForCms(memberId, query);
   }
 
+  @Get('cms/members/:id/wallet')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(CmsRole.Administrator, CmsRole.SupportAgent)
+  getMemberWalletForCms(@Param('id', ObjectIdPipe) id: string) {
+    return this.walletService.getMemberWalletForCms(id);
+  }
+
   @Post('cms/members/:memberId/wallet/adjustments')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(CmsRole.Administrator)

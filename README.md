@@ -1,10 +1,9 @@
 # Stock Market Platform
 
-Backend assignment implementation using two NestJS services:
+Backend assignment implementation using a NestJS core service and optional notification worker:
 
 - `services/core-service`: main API on port `3000`
 - `services/notification-service`: notification worker/API on port `3001`
-- `services/api-gateway`: edge gateway on port `8080`
 
 Local infrastructure expected:
 
@@ -39,13 +38,6 @@ cd services/notification-service
 npm run start:dev
 ```
 
-Start the API gateway:
-
-```bash
-cd services/api-gateway
-npm run start:dev
-```
-
 ## Services
 
 The core service owns authentication, members, CMS users, stocks, wallet, orders, portfolio, analytics, price alerts, Stripe integration, scheduled integrity checks, and event publishing.
@@ -56,4 +48,4 @@ Notification emails are sent through Gmail SMTP for OTP delivery, wallet credits
 
 Wallet deposits use Stripe Checkout. Members create a checkout session through `/wallet/deposit/checkout`, and balances are credited only after the signed Stripe webhook confirms a paid checkout session.
 
-The API gateway verifies JWTs, rate-limits requests, validates JSON request bodies, logs traffic, and forwards requests to the core or notification service.
+The core service applies Redis-backed sliding-window rate limiting to public authentication endpoints.

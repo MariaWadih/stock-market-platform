@@ -1,4 +1,5 @@
-import { IsDateString, IsEnum, IsMongoId } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsDate, IsEnum, IsMongoId } from 'class-validator';
 
 export enum AnalyticsGranularity {
   Day = 'day',
@@ -12,9 +13,11 @@ export class TradingVolumeQueryDto {
   @IsEnum(AnalyticsGranularity)
   granularity!: AnalyticsGranularity;
 
-  @IsDateString()
-  from!: string;
+  @Type(() => Date)
+  @IsDate()
+  from!: Date;
 
-  @IsDateString()
-  to!: string;
+  @Type(() => Date)
+  @IsDate()
+  to!: Date;
 }

@@ -18,6 +18,9 @@ export class CmsUser {
   @Prop({ required: true })
   passwordHash!: string;
 
+  @Prop()
+  refreshTokenHash?: string;
+
   @Prop({ default: true })
   mustChangePassword!: boolean;
 

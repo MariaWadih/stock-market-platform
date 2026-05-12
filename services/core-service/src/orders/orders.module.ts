@@ -14,6 +14,7 @@ import {
 } from '../wallet/schemas/wallet-transaction.schema';
 import { Wallet, WalletSchema } from '../wallet/schemas/wallet.schema';
 import { Order, OrderSchema } from './schemas/order.schema';
+import { ClosedTrade, ClosedTradeSchema } from './schemas/closed-trade.schema';
 import { OrdersController } from './orders.controller';
 import { OrdersService } from './orders.service';
 
@@ -28,6 +29,7 @@ import { OrdersService } from './orders.service';
       { name: Wallet.name, schema: WalletSchema },
       { name: WalletTransaction.name, schema: WalletTransactionSchema },
       { name: Stock.name, schema: StockSchema },
+      { name: ClosedTrade.name, schema: ClosedTradeSchema },
     ]),
   ],
   controllers: [OrdersController],
