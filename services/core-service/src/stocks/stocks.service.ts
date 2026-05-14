@@ -154,6 +154,11 @@ export class StocksService {
     }
 
     const previousPrice = stock.currentPrice;
+    if (previousPrice === dto.currentPrice) {
+      await this.ensurePriceHistoryExists(stock);
+      return stock;
+    }
+
     stock.currentPrice = dto.currentPrice;
     await stock.save();
     await this.recordPriceHistory(stock);
@@ -182,12 +187,20 @@ export class StocksService {
   }
 
   async getPriceHistory(stockId: string) {
-    const stockExists = await this.stockModel.exists({ _id: stockId });
-    if (!stockExists) {
+    const stock = await this.stockModel.findById(stockId);
+    if (!stock) {
       throw new NotFoundException('Stock not found');
     }
 
-    return this.priceHistoryModel.find({ stockId }).sort({ recordedAt: 1 });
+    const history = await this.listPriceHistory(stock._id);
+
+    if (history.length > 0) {
+      return history;
+    }
+
+    await this.recordPriceHistory(stock);
+
+    return this.listPriceHistory(stock._id);
   }
 
   private async recordPriceHistory(stock: StockDocument): Promise<void> {
@@ -197,6 +210,20 @@ export class StocksService {
       price: stock.currentPrice,
       recordedAt: new Date(),
     });
+  }
+
+  private async ensurePriceHistoryExists(stock: StockDocument): Promise<void> {
+    const hasPriceHistory = await this.priceHistoryModel.exists({
+      stockId: stock._id,
+    });
+
+    if (!hasPriceHistory) {
+      await this.recordPriceHistory(stock);
+    }
+  }
+
+  private listPriceHistory(stockId: Types.ObjectId) {
+    return this.priceHistoryModel.find({ stockId }).sort({ recordedAt: 1 });
   }
 
   private async triggerCrossedAlerts(

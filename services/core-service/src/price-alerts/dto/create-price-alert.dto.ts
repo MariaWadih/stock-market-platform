@@ -6,13 +6,7 @@ export class CreatePriceAlertDto {
 
   @IsNumber()
   @Min(0)
-  @IsOptional()
-  thresholdPrice?: number;
-
-  @IsNumber()
-  @Min(0)
-  @IsOptional()
-  targetPrice?: number;
+  thresholdPrice!: number;
 
   @IsIn(['above', 'below'])
   @IsOptional()
