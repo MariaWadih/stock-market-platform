@@ -18,6 +18,6 @@ import {
   ],
   controllers: [PortfolioController],
   providers: [PortfolioService, PortfolioEventsService],
-  exports: [PortfolioEventsService],
+  exports: [PortfolioService, PortfolioEventsService],
 })
 export class PortfolioModule {}

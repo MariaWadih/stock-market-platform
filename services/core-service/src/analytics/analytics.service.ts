@@ -11,11 +11,7 @@ import { Stock, StockDocument } from '../stocks/schemas/stock.schema';
 import { Wallet, WalletDocument } from '../wallet/schemas/wallet.schema';
 import { Order, OrderDocument } from '../orders/schemas/order.schema';
 import { roundMoney } from '../common/utils/money.util';
-import { WithdrawalStatus } from '../common/enums/withdrawal-status.enum';
-import {
-  WithdrawalRequest,
-  WithdrawalRequestDocument,
-} from '../withdrawals/schemas/withdrawal-request.schema';
+import { WithdrawalsService } from '../withdrawals/withdrawals.service';
 import { ActiveMembersQueryDto } from './dto/active-members-query.dto';
 import { AnalyticsPaginationQueryDto } from './dto/analytics-pagination-query.dto';
 import { AnalyticsGranularity } from './dto/trading-volume-query.dto';
@@ -78,10 +74,9 @@ export class AnalyticsService {
     private readonly stockModel: Model<StockDocument>,
     @InjectModel(Member.name)
     private readonly memberModel: Model<MemberDocument>,
-    @InjectModel(WithdrawalRequest.name)
-    private readonly withdrawalRequestModel: Model<WithdrawalRequestDocument>,
     @InjectModel(NegativeWalletAlert.name)
     private readonly negativeWalletAlertModel: Model<NegativeWalletAlertDocument>,
+    private readonly withdrawalsService: WithdrawalsService,
   ) {}
 
   async getTradingVolume(
@@ -289,9 +284,7 @@ export class AnalyticsService {
       this.memberModel.countDocuments({
         createdAt: { $gte: previousMonthStart, $lt: currentMonthStart },
       }),
-      this.withdrawalRequestModel.countDocuments({
-        status: WithdrawalStatus.Pending,
-      }),
+      this.withdrawalsService.countPending(),
       this.getNegativeWalletAlerts(),
     ]);
 
