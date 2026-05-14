@@ -7,7 +7,7 @@ This folder contains the required submission documentation for the Stock Market 
 - `.env.example`: environment variable template for the core service and notification service.
 - `database-schemas/core-service-schemas.json`: documented MongoDB collections, fields, and indexes.
 - `seed-data/core-service-seed-data.json`: sample data for end-to-end local testing.
-- `postman/stock-market-platform.postman_collection.json`: Postman collection with domain folders and saved success/error examples.
+- `postman/stock-market-platform.postman_collection.json`: Postman collection organized by service and domain, with saved success/error examples.
 
 ## Local Test Order
 
@@ -16,7 +16,8 @@ This folder contains the required submission documentation for the Stock Market 
 3. Start `services/notification-service` when testing notification flows.
 4. Import the Postman collection.
 5. Set `coreBaseUrl` to `http://localhost:3000`.
-6. Login as a member or CMS user and paste the access token into `memberAccessToken` or `cmsAccessToken`. Use the returned refresh token with `/auth/refresh` when the access token expires.
+6. Set `notificationBaseUrl` to `http://localhost:3001` when testing the notification service health endpoint.
+7. Login as a member or CMS user and paste the access token into `memberAccessToken` or `cmsAccessToken`. Use the returned refresh token with `/auth/refresh` when the access token expires.
 
 The collection is written against the core service. Public authentication endpoints exercise the Redis-backed sliding-window rate limiter.
 

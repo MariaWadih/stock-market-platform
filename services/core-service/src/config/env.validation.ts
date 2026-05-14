@@ -114,11 +114,11 @@ class CoreEnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  STRIPE_SUCCESS_URL = 'http://localhost:3000/wallet';
+  STRIPE_SUCCESS_URL = 'http://localhost:3000/wallet/deposit/success';
 
   @IsString()
   @IsOptional()
-  STRIPE_CANCEL_URL = 'http://localhost:3000/wallet';
+  STRIPE_CANCEL_URL = 'http://localhost:3000/wallet/deposit/cancel';
 }
 
 export function validateEnvironment(
