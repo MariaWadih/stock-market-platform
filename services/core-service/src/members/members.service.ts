@@ -19,7 +19,7 @@ import {
 
 @Injectable()
 export class MembersService {
-  private readonly publicMemberSelect = '-passwordHash -refreshTokenHash';
+  private readonly publicMemberSelect = '-passwordHash';
 
   constructor(
     @InjectModel(Member.name)

@@ -8,7 +8,20 @@ export default () => ({
   redis: {
     host: process.env.REDIS_HOST ?? 'localhost',
     port: parseInt(process.env.REDIS_PORT ?? '6379', 10),
-    ttlSeconds: parseInt(process.env.REDIS_TTL_SECONDS ?? '300', 10),
+  },
+  cache: {
+    stockCatalogueTtlSeconds: parseInt(
+      process.env.STOCK_CATALOGUE_CACHE_TTL_SECONDS ?? '60',
+      10,
+    ),
+    stockPriceTtlSeconds: parseInt(
+      process.env.STOCK_PRICE_CACHE_TTL_SECONDS ?? '30',
+      10,
+    ),
+    portfolioTtlSeconds: parseInt(
+      process.env.PORTFOLIO_CACHE_TTL_SECONDS ?? '30',
+      10,
+    ),
   },
   rateLimit: {
     windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS ?? '60000', 10),
@@ -29,8 +42,6 @@ export default () => ({
   jwt: {
     accessSecret: process.env.JWT_ACCESS_SECRET,
     accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN ?? '15m',
-    refreshSecret: process.env.JWT_REFRESH_SECRET,
-    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN ?? '7d',
   },
   cms: {
     adminEmail: process.env.CMS_ADMIN_EMAIL,
