@@ -35,7 +35,37 @@ class CoreEnvironmentVariables {
   @Type(() => Number)
   @IsInt()
   @Min(1)
-  REDIS_TTL_SECONDS = 300;
+  STOCK_CATALOGUE_CACHE_TTL_SECONDS = 60;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  STOCK_PRICE_CACHE_TTL_SECONDS = 30;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  PORTFOLIO_CACHE_TTL_SECONDS = 30;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1000)
+  RATE_LIMIT_WINDOW_MS = 60000;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  RATE_LIMIT_MAX_REQUESTS = 120;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1000)
+  AUTH_RATE_LIMIT_WINDOW_MS = 60000;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  AUTH_RATE_LIMIT_MAX_REQUESTS = 10;
 
   @IsString()
   @IsNotEmpty()
@@ -53,14 +83,6 @@ class CoreEnvironmentVariables {
   @IsNotEmpty()
   JWT_ACCESS_EXPIRES_IN = '15m';
 
-  @IsString()
-  @MinLength(32)
-  JWT_REFRESH_SECRET!: string;
-
-  @IsString()
-  @IsNotEmpty()
-  JWT_REFRESH_EXPIRES_IN = '7d';
-
   @IsEmail()
   @IsOptional()
   CMS_ADMIN_EMAIL?: string;
@@ -73,16 +95,6 @@ class CoreEnvironmentVariables {
   @IsString()
   @IsOptional()
   CMS_ADMIN_FULL_NAME?: string;
-
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  AUTH_THROTTLE_TTL_MS = 60000;
-
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  AUTH_THROTTLE_LIMIT = 10;
 
   @Type(() => Number)
   @IsInt()
@@ -104,11 +116,11 @@ class CoreEnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  STRIPE_SUCCESS_URL = 'http://localhost:8080/wallet';
+  STRIPE_SUCCESS_URL = 'http://localhost:3000/wallet/deposit/success';
 
   @IsString()
   @IsOptional()
-  STRIPE_CANCEL_URL = 'http://localhost:8080/wallet';
+  STRIPE_CANCEL_URL = 'http://localhost:3000/wallet/deposit/cancel';
 }
 
 export function validateEnvironment(

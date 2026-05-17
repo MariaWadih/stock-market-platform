@@ -185,7 +185,7 @@ export class WalletService {
       if (query.to) filter.createdAt.$lte = query.to;
     }
 
-    return this.walletTransactionModel.find(filter).sort({ createdAt: -1 });
+    return this.paginateTransactions(filter, query);
   }
 
   async listMemberTransactionsForCms(
@@ -206,7 +206,17 @@ export class WalletService {
       if (query.to) filter.createdAt.$lte = query.to;
     }
 
-    return this.walletTransactionModel.find(filter).sort({ createdAt: -1 });
+    return this.paginateTransactions(filter, query);
+  }
+
+  async getMemberWalletForCms(memberId: string) {
+    await this.memberModel
+      .findById(memberId)
+      .select('_id')
+      .orFail(() => new NotFoundException('Member not found'))
+      .exec();
+
+    return this.getOrCreateWallet(new Types.ObjectId(memberId));
   }
 
   async adjustMemberWallet(
@@ -340,5 +350,40 @@ export class WalletService {
     if (user.type !== 'member') {
       throw new ForbiddenException('Only members can access wallet endpoints');
     }
+  }
+
+  private async paginateTransactions(
+    filter: WalletTransactionFilter,
+    query: TransactionQueryDto,
+  ) {
+    if (
+      filter.createdAt?.$gte &&
+      filter.createdAt?.$lte &&
+      filter.createdAt.$gte > filter.createdAt.$lte
+    ) {
+      throw new BadRequestException("'from' must be before or equal to 'to'");
+    }
+
+    const page = query.page;
+    const limit = query.limit;
+    const skip = (page - 1) * limit;
+    const [items, total] = await Promise.all([
+      this.walletTransactionModel
+        .find(filter)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit),
+      this.walletTransactionModel.countDocuments(filter),
+    ]);
+
+    return {
+      items,
+      meta: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
   }
 }

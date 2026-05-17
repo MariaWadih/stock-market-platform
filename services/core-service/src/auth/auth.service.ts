@@ -9,7 +9,7 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import * as bcrypt from 'bcrypt';
 import { randomBytes, randomInt } from 'crypto';
-import { Model, Types } from 'mongoose';
+import { Model } from 'mongoose';
 import { CmsUser, CmsUserDocument } from '../cms-users/schemas/cms-user.schema';
 import { MemberStatus } from '../common/enums/member-status.enum';
 import { OtpPurpose } from '../common/enums/otp-purpose.enum';
@@ -18,6 +18,7 @@ import { Member, MemberDocument } from '../members/schemas/member.schema';
 import { NotificationEventType } from '../notifications/notification-event';
 import { NotificationsService } from '../notifications/notifications.service';
 import { AuthResponseDto } from './dto/auth-response.dto';
+import { ChangeCmsPasswordDto } from './dto/change-cms-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterMemberDto } from './dto/register-member.dto';
 import { SetPasswordDto } from './dto/set-password.dto';
@@ -55,16 +56,27 @@ export class AuthService {
       );
     }
 
-    const member = await this.memberModel.create({
+    const referredByCode = dto.referralCode?.trim().toUpperCase();
+    if (referredByCode) {
+      const referrerExists = await this.memberModel.exists({
+        referralCode: referredByCode,
+      });
+
+      if (!referrerExists) {
+        throw new BadRequestException('Invalid referral code');
+      }
+    }
+
+    await this.memberModel.create({
       fullName: dto.fullName,
       email,
       nationalId: dto.nationalId,
       dateOfBirth: dto.dateOfBirth,
       referralCode: await this.generateUniqueReferralCode(),
-      referredByCode: dto.referralCode?.trim().toUpperCase(),
+      referredByCode,
     });
 
-    await this.createOtp(email, member._id);
+    await this.createOtp(email);
 
     return {
       message:
@@ -92,10 +104,6 @@ export class AuthService {
 
     const isValid = await bcrypt.compare(dto.code, otp.codeHash);
     if (!isValid) {
-      await this.otpModel.updateOne(
-        { _id: otp._id },
-        { $inc: { attempts: 1 } },
-      );
       throw new BadRequestException('Invalid OTP');
     }
 
@@ -177,10 +185,39 @@ export class AuthService {
     return this.signCmsUser(cmsUser);
   }
 
-  private async createOtp(
-    email: string,
-    memberId: Types.ObjectId,
-  ): Promise<void> {
+  async changeCmsPassword(
+    user: AuthenticatedUser,
+    dto: ChangeCmsPasswordDto,
+  ): Promise<AuthResponseDto> {
+    if (user.type !== 'cms') {
+      throw new UnauthorizedException('Only CMS users can change CMS password');
+    }
+
+    const cmsUser = await this.cmsUserModel.findById(user.sub);
+
+    if (!cmsUser?.isActive) {
+      throw new UnauthorizedException('Invalid CMS user');
+    }
+
+    const isValid = await bcrypt.compare(
+      dto.currentPassword,
+      cmsUser.passwordHash,
+    );
+    if (!isValid) {
+      throw new UnauthorizedException('Invalid current password');
+    }
+
+    cmsUser.passwordHash = await bcrypt.hash(
+      dto.newPassword,
+      PASSWORD_SALT_ROUNDS,
+    );
+    cmsUser.mustChangePassword = false;
+    await cmsUser.save();
+
+    return this.signCmsUser(cmsUser);
+  }
+
+  private async createOtp(email: string): Promise<void> {
     const code = randomInt(100000, 999999).toString();
     const codeHash = await bcrypt.hash(code, PASSWORD_SALT_ROUNDS);
     const otpTtlMinutes =
@@ -192,7 +229,6 @@ export class AuthService {
       purpose: OtpPurpose.MemberRegistration,
       codeHash,
       expiresAt,
-      memberId,
     });
 
     await this.notificationsService.publish({
@@ -225,9 +261,10 @@ export class AuthService {
       email: member.email,
       type: 'member',
     };
+    const accessToken = await this.signAccessToken(payload);
 
     return {
-      accessToken: await this.jwtService.signAsync(payload),
+      accessToken,
       user: {
         id: member.id,
         email: member.email,
@@ -246,18 +283,25 @@ export class AuthService {
       email: cmsUser.email,
       type: 'cms',
       role: cmsUser.role,
+      mustChangePassword: cmsUser.mustChangePassword,
     };
+    const accessToken = await this.signAccessToken(payload);
 
     return {
-      accessToken: await this.jwtService.signAsync(payload),
+      accessToken,
       user: {
         id: cmsUser.id,
         email: cmsUser.email,
         fullName: cmsUser.fullName,
         type: 'cms',
         role: cmsUser.role,
+        mustChangePassword: cmsUser.mustChangePassword,
       },
     };
+  }
+
+  private signAccessToken(payload: AuthenticatedUser): Promise<string> {
+    return this.jwtService.signAsync(payload);
   }
 
   private async generateUniqueReferralCode(): Promise<string> {

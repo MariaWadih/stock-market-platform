@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
+import { RedisCacheModule } from '../common/cache/redis-cache.module';
 import { Stock, StockSchema } from '../stocks/schemas/stock.schema';
 import { PortfolioController } from './portfolio.controller';
 import { PortfolioEventsService } from './portfolio-events.service';
@@ -11,6 +12,7 @@ import {
 
 @Module({
   imports: [
+    RedisCacheModule,
     MongooseModule.forFeature([
       { name: PortfolioPosition.name, schema: PortfolioPositionSchema },
       { name: Stock.name, schema: StockSchema },
@@ -18,6 +20,6 @@ import {
   ],
   controllers: [PortfolioController],
   providers: [PortfolioService, PortfolioEventsService],
-  exports: [PortfolioEventsService],
+  exports: [PortfolioService, PortfolioEventsService],
 })
 export class PortfolioModule {}

@@ -21,4 +21,3 @@ export class PriceHistory {
 export const PriceHistorySchema = SchemaFactory.createForClass(PriceHistory);
 
 PriceHistorySchema.index({ stockId: 1, recordedAt: -1 });
-PriceHistorySchema.index({ ticker: 1, recordedAt: -1 });

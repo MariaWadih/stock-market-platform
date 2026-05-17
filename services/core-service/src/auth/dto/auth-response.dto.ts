@@ -9,5 +9,6 @@ export interface AuthResponseDto {
     type: 'member' | 'cms';
     role?: CmsRole;
     shouldPromptWalletFunding?: boolean;
+    mustChangePassword?: boolean;
   };
 }

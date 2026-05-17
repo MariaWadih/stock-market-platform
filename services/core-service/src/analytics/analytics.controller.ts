@@ -1,12 +1,19 @@
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  ParseEnumPipe,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { Roles } from '../common/decorators/roles.decorator';
 import { CmsRole } from '../common/enums/cms-role.enum';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
-import { DatePipe } from '../common/pipes/date.pipe';
 import { RolesGuard } from '../common/guards/roles.guard';
+import { DatePipe } from '../common/pipes/date.pipe';
+import { ObjectIdPipe } from '../common/pipes/object-id.pipe';
 import { ActiveMembersQueryDto } from './dto/active-members-query.dto';
 import { AnalyticsPaginationQueryDto } from './dto/analytics-pagination-query.dto';
-import { TradingVolumeQueryDto } from './dto/trading-volume-query.dto';
+import { AnalyticsGranularity } from './enums/analytics-granularity.enum';
 import { AnalyticsService } from './analytics.service';
 
 @Controller('analytics')
@@ -17,11 +24,18 @@ export class AnalyticsController {
 
   @Get('volume')
   getTradingVolume(
-    @Query() query: TradingVolumeQueryDto,
+    @Query('stock_id', ObjectIdPipe) stock_id: string,
+    @Query('granularity', new ParseEnumPipe(AnalyticsGranularity))
+    granularity: AnalyticsGranularity,
     @Query('from', DatePipe) from: Date,
     @Query('to', DatePipe) to: Date,
   ) {
-    return this.analyticsService.getTradingVolume({ ...query, from, to });
+    return this.analyticsService.getTradingVolume({
+      stock_id,
+      granularity,
+      from,
+      to,
+    });
   }
 
   @Get('stocks/top')

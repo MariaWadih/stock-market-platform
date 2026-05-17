@@ -3,8 +3,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
+import { RedisCacheService } from '../common/cache/redis-cache.service';
 import { Member, MemberDocument } from '../members/schemas/member.schema';
 import { NotificationEventType } from '../notifications/notification-event';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -16,13 +18,24 @@ import {
   PriceHistory,
   PriceHistoryDocument,
 } from '../price-history/schemas/price-history.schema';
+import { PortfolioService } from '../portfolio/portfolio.service';
 import { CreateStockDto } from './dto/create-stock.dto';
 import { UpdateStockPriceDto } from './dto/update-stock-price.dto';
 import { UpdateStockDto } from './dto/update-stock.dto';
 import { Stock, StockDocument } from './schemas/stock.schema';
 
+type CachedStock = Stock & {
+  _id: unknown;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+};
+
 @Injectable()
 export class StocksService {
+  private readonly stockCatalogueCacheKey = 'stocks:catalogue:listed';
+  private readonly stockCatalogueTtlSeconds: number;
+  private readonly stockPriceTtlSeconds: number;
+
   constructor(
     @InjectModel(Stock.name)
     private readonly stockModel: Model<StockDocument>,
@@ -33,7 +46,17 @@ export class StocksService {
     @InjectModel(Member.name)
     private readonly memberModel: Model<MemberDocument>,
     private readonly notificationsService: NotificationsService,
-  ) {}
+    private readonly portfolioService: PortfolioService,
+    private readonly cacheService: RedisCacheService,
+    configService: ConfigService,
+  ) {
+    this.stockCatalogueTtlSeconds = configService.getOrThrow<number>(
+      'cache.stockCatalogueTtlSeconds',
+    );
+    this.stockPriceTtlSeconds = configService.getOrThrow<number>(
+      'cache.stockPriceTtlSeconds',
+    );
+  }
 
   async createStock(dto: CreateStockDto) {
     const ticker = this.normalizeTicker(dto.ticker);
@@ -51,12 +74,20 @@ export class StocksService {
     });
 
     await this.recordPriceHistory(stock);
+    await this.refreshStockCaches(stock);
 
     return stock;
   }
 
   async listListedStocks() {
-    return this.stockModel.find({ isListed: true }).sort({ ticker: 1 });
+    const cached = await this.cacheService.get<CachedStock[]>(
+      this.stockCatalogueCacheKey,
+    );
+
+    if (cached) {
+      return cached;
+    }
+    return this.refreshStockCatalogueCache();
   }
 
   async listAllStocksForCms() {
@@ -64,14 +95,25 @@ export class StocksService {
   }
 
   async getListedStock(stockId: string) {
-    const stock = await this.stockModel.findOne({
-      _id: stockId,
-      isListed: true,
-    });
+    const cacheKey = this.stockPriceCacheKey(stockId);
+    const cached = await this.cacheService.get<CachedStock>(cacheKey);
+
+    if (cached) {
+      return cached;
+    }
+
+    const stock = await this.stockModel
+      .findOne({
+        _id: stockId,
+        isListed: true,
+      })
+      .lean<CachedStock>();
 
     if (!stock) {
       throw new NotFoundException('Listed stock not found');
     }
+
+    await this.cacheService.set(cacheKey, stock, this.stockPriceTtlSeconds);
 
     return stock;
   }
@@ -135,12 +177,18 @@ export class StocksService {
 
     if (priceChanged) {
       await this.recordPriceHistory(stock);
+      await this.refreshStockCaches(stock);
+      await this.portfolioService.evictPortfolioSummariesForStock(
+        this.toObjectId(stock._id),
+      );
       await this.triggerCrossedAlerts(
         stock._id,
         stock.ticker,
         existingStock.currentPrice,
         stock.currentPrice,
       );
+    } else {
+      await this.refreshStockCaches(stock);
     }
 
     return stock;
@@ -154,9 +202,19 @@ export class StocksService {
     }
 
     const previousPrice = stock.currentPrice;
+    if (previousPrice === dto.currentPrice) {
+      await this.ensurePriceHistoryExists(stock);
+      await this.refreshStockCaches(stock);
+      return stock;
+    }
+
     stock.currentPrice = dto.currentPrice;
     await stock.save();
     await this.recordPriceHistory(stock);
+    await this.refreshStockCaches(stock);
+    await this.portfolioService.evictPortfolioSummariesForStock(
+      this.toObjectId(stock._id),
+    );
     await this.triggerCrossedAlerts(
       stock._id,
       stock.ticker,
@@ -178,16 +236,26 @@ export class StocksService {
       throw new NotFoundException('Stock not found');
     }
 
+    await this.refreshStockCaches(stock);
+
     return stock;
   }
 
   async getPriceHistory(stockId: string) {
-    const stockExists = await this.stockModel.exists({ _id: stockId });
-    if (!stockExists) {
+    const stock = await this.stockModel.findById(stockId);
+    if (!stock) {
       throw new NotFoundException('Stock not found');
     }
 
-    return this.priceHistoryModel.find({ stockId }).sort({ recordedAt: 1 });
+    const history = await this.listPriceHistory(stock._id);
+
+    if (history.length > 0) {
+      return history;
+    }
+
+    await this.recordPriceHistory(stock);
+
+    return this.listPriceHistory(stock._id);
   }
 
   private async recordPriceHistory(stock: StockDocument): Promise<void> {
@@ -197,6 +265,80 @@ export class StocksService {
       price: stock.currentPrice,
       recordedAt: new Date(),
     });
+  }
+
+  private async ensurePriceHistoryExists(stock: StockDocument): Promise<void> {
+    const hasPriceHistory = await this.priceHistoryModel.exists({
+      stockId: stock._id,
+    });
+
+    if (!hasPriceHistory) {
+      await this.recordPriceHistory(stock);
+    }
+  }
+
+  private listPriceHistory(stockId: Types.ObjectId) {
+    return this.priceHistoryModel.find({ stockId }).sort({ recordedAt: 1 });
+  }
+
+  private async refreshStockCaches(stock: StockDocument): Promise<void> {
+    await Promise.all([
+      this.refreshStockCatalogueCache(),
+      this.refreshStockPriceCache(stock),
+    ]);
+  }
+
+  private async refreshStockCatalogueCache(): Promise<CachedStock[]> {
+    const stocks = await this.stockModel
+      .find({ isListed: true })
+      .sort({ ticker: 1 })
+      .lean<CachedStock[]>()
+      .exec();
+
+    await this.cacheService.set(
+      this.stockCatalogueCacheKey,
+      stocks,
+      this.stockCatalogueTtlSeconds,
+    );
+
+    return stocks;
+  }
+
+  private async refreshStockPriceCache(stock: StockDocument): Promise<void> {
+    const cacheKey = this.stockPriceCacheKey(stock._id);
+
+    if (!stock.isListed) {
+      await this.cacheService.delete(cacheKey);
+      return;
+    }
+
+    const listedStock = await this.stockModel
+      .findOne({ _id: stock._id, isListed: true })
+      .lean<CachedStock>()
+      .exec();
+
+    if (!listedStock) {
+      await this.cacheService.delete(cacheKey);
+      return;
+    }
+
+    await this.cacheService.set(
+      cacheKey,
+      listedStock,
+      this.stockPriceTtlSeconds,
+    );
+  }
+
+  private stockPriceCacheKey(stockId: string | Types.ObjectId): string {
+    return `stocks:current:${stockId.toString()}`;
+  }
+
+  private toObjectId(value: unknown): Types.ObjectId {
+    if (value instanceof Types.ObjectId) {
+      return value;
+    }
+
+    return new Types.ObjectId(String(value));
   }
 
   private async triggerCrossedAlerts(

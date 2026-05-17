@@ -4,12 +4,12 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types, UpdateQuery } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { IdentityVerificationStatus } from '../common/enums/identity-verification-status.enum';
 import { MemberStatus } from '../common/enums/member-status.enum';
 import { AuthenticatedUser } from '../common/types/authenticated-user';
+import { MemberStatusActionDto } from './dto/member-status-action.dto';
 import { ReviewIdentityDto } from './dto/review-identity.dto';
-import { SuspendMemberDto } from './dto/suspend-member.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { Member, MemberDocument } from './schemas/member.schema';
 import {
@@ -52,6 +52,14 @@ export class MembersService {
       .exec();
   }
 
+  async getMember(memberId: string) {
+    return this.memberModel
+      .findById(memberId)
+      .select(this.publicMemberSelect)
+      .orFail(() => new NotFoundException('Member not found'))
+      .exec();
+  }
+
   async updateProfile(user: AuthenticatedUser, dto: UpdateProfileDto) {
     if (user.type !== 'member') {
       throw new ForbiddenException(
@@ -80,15 +88,21 @@ export class MembersService {
       throw new ForbiddenException('Identity review must approve or reject');
     }
 
-    return this.updateMember(memberId, {
-      $set: { identityVerificationStatus: dto.status },
-    });
+    return this.memberModel
+      .findByIdAndUpdate(
+        memberId,
+        { $set: { identityVerificationStatus: dto.status } },
+        { new: true, runValidators: true },
+      )
+      .select(this.publicMemberSelect)
+      .orFail(() => new NotFoundException('Member not found'))
+      .exec();
   }
 
   async suspendMember(
     memberId: string,
     user: AuthenticatedUser,
-    dto: SuspendMemberDto,
+    dto: MemberStatusActionDto,
   ) {
     const member = await this.memberModel
       .findById(memberId)
@@ -116,7 +130,7 @@ export class MembersService {
   async reinstateMember(
     memberId: string,
     user: AuthenticatedUser,
-    dto: SuspendMemberDto,
+    dto: MemberStatusActionDto,
   ) {
     const member = await this.memberModel
       .findById(memberId)
@@ -145,13 +159,5 @@ export class MembersService {
     return this.memberStatusAuditModel
       .find({ memberId: new Types.ObjectId(memberId) })
       .sort({ createdAt: -1 });
-  }
-
-  private updateMember(memberId: string, update: UpdateQuery<Member>) {
-    return this.memberModel
-      .findByIdAndUpdate(memberId, update, { new: true, runValidators: true })
-      .select(this.publicMemberSelect)
-      .orFail(() => new NotFoundException('Member not found'))
-      .exec();
   }
 }
