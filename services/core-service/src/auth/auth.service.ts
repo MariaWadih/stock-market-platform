@@ -10,7 +10,6 @@ import { InjectModel } from '@nestjs/mongoose';
 import * as bcrypt from 'bcrypt';
 import { randomBytes, randomInt } from 'crypto';
 import { Model } from 'mongoose';
-import type { SignOptions } from 'jsonwebtoken';
 import { CmsUser, CmsUserDocument } from '../cms-users/schemas/cms-user.schema';
 import { MemberStatus } from '../common/enums/member-status.enum';
 import { OtpPurpose } from '../common/enums/otp-purpose.enum';
@@ -21,7 +20,6 @@ import { NotificationsService } from '../notifications/notifications.service';
 import { AuthResponseDto } from './dto/auth-response.dto';
 import { ChangeCmsPasswordDto } from './dto/change-cms-password.dto';
 import { LoginDto } from './dto/login.dto';
-import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { RegisterMemberDto } from './dto/register-member.dto';
 import { SetPasswordDto } from './dto/set-password.dto';
 import { VerifyOtpDto } from './dto/verify-otp.dto';
@@ -29,10 +27,6 @@ import { Otp, OtpDocument } from './schemas/otp.schema';
 
 const MINIMUM_MEMBER_AGE = 18;
 const PASSWORD_SALT_ROUNDS = 12;
-
-interface RefreshTokenPayload extends AuthenticatedUser {
-  tokenUse: 'refresh';
-}
 
 @Injectable()
 export class AuthService {
@@ -191,62 +185,6 @@ export class AuthService {
     return this.signCmsUser(cmsUser);
   }
 
-  async refresh(dto: RefreshTokenDto): Promise<AuthResponseDto> {
-    const payload = await this.jwtService
-      .verifyAsync<RefreshTokenPayload>(dto.refreshToken, {
-        secret: this.configService.getOrThrow<string>('jwt.refreshSecret'),
-      })
-      .catch(() => {
-        throw new UnauthorizedException('Invalid refresh token');
-      });
-
-    if (
-      payload.tokenUse !== 'refresh' ||
-      !payload.sub ||
-      !payload.email ||
-      !payload.type
-    ) {
-      throw new UnauthorizedException('Invalid refresh token');
-    }
-
-    if (payload.type === 'member') {
-      const member = await this.memberModel.findById(payload.sub);
-
-      if (
-        !member?.refreshTokenHash ||
-        member.status === MemberStatus.Suspended
-      ) {
-        throw new UnauthorizedException('Invalid refresh token');
-      }
-
-      const isValid = await bcrypt.compare(
-        dto.refreshToken,
-        member.refreshTokenHash,
-      );
-      if (!isValid) {
-        throw new UnauthorizedException('Invalid refresh token');
-      }
-
-      return this.signMember(member);
-    }
-
-    const cmsUser = await this.cmsUserModel.findById(payload.sub);
-
-    if (!cmsUser?.refreshTokenHash || !cmsUser.isActive) {
-      throw new UnauthorizedException('Invalid refresh token');
-    }
-
-    const isValid = await bcrypt.compare(
-      dto.refreshToken,
-      cmsUser.refreshTokenHash,
-    );
-    if (!isValid) {
-      throw new UnauthorizedException('Invalid refresh token');
-    }
-
-    return this.signCmsUser(cmsUser);
-  }
-
   async changeCmsPassword(
     user: AuthenticatedUser,
     dto: ChangeCmsPasswordDto,
@@ -324,23 +262,9 @@ export class AuthService {
       type: 'member',
     };
     const accessToken = await this.signAccessToken(payload);
-    const refreshToken = await this.signRefreshToken(payload);
-
-    await this.memberModel.updateOne(
-      { _id: member._id },
-      {
-        $set: {
-          refreshTokenHash: await bcrypt.hash(
-            refreshToken,
-            PASSWORD_SALT_ROUNDS,
-          ),
-        },
-      },
-    );
 
     return {
       accessToken,
-      refreshToken,
       user: {
         id: member.id,
         email: member.email,
@@ -362,23 +286,9 @@ export class AuthService {
       mustChangePassword: cmsUser.mustChangePassword,
     };
     const accessToken = await this.signAccessToken(payload);
-    const refreshToken = await this.signRefreshToken(payload);
-
-    await this.cmsUserModel.updateOne(
-      { _id: cmsUser._id },
-      {
-        $set: {
-          refreshTokenHash: await bcrypt.hash(
-            refreshToken,
-            PASSWORD_SALT_ROUNDS,
-          ),
-        },
-      },
-    );
 
     return {
       accessToken,
-      refreshToken,
       user: {
         id: cmsUser.id,
         email: cmsUser.email,
@@ -392,23 +302,6 @@ export class AuthService {
 
   private signAccessToken(payload: AuthenticatedUser): Promise<string> {
     return this.jwtService.signAsync(payload);
-  }
-
-  private signRefreshToken(payload: AuthenticatedUser): Promise<string> {
-    const expiresIn = this.configService.getOrThrow<string>(
-      'jwt.refreshExpiresIn',
-    ) as SignOptions['expiresIn'];
-
-    return this.jwtService.signAsync(
-      {
-        ...payload,
-        tokenUse: 'refresh',
-      } satisfies RefreshTokenPayload,
-      {
-        secret: this.configService.getOrThrow<string>('jwt.refreshSecret'),
-        expiresIn,
-      },
-    );
   }
 
   private async generateUniqueReferralCode(): Promise<string> {

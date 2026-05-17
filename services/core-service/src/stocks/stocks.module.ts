@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
+import { RedisCacheModule } from '../common/cache/redis-cache.module';
 import { Member, MemberSchema } from '../members/schemas/member.schema';
 import { NotificationsModule } from '../notifications/notifications.module';
+import { PortfolioModule } from '../portfolio/portfolio.module';
 import {
   PriceAlert,
   PriceAlertSchema,
@@ -16,7 +18,9 @@ import { StocksService } from './stocks.service';
 
 @Module({
   imports: [
+    RedisCacheModule,
     NotificationsModule,
+    PortfolioModule,
     MongooseModule.forFeature([
       { name: Member.name, schema: MemberSchema },
       { name: Stock.name, schema: StockSchema },

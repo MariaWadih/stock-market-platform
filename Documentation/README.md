@@ -17,7 +17,7 @@ This folder contains the required submission documentation for the Stock Market 
 4. Import the Postman collection.
 5. Set `coreBaseUrl` to `http://localhost:3000`.
 6. Set `notificationBaseUrl` to `http://localhost:3001` when testing the notification service health endpoint.
-7. Login as a member or CMS user and paste the access token into `memberAccessToken` or `cmsAccessToken`. Use the returned refresh token with `/auth/refresh` when the access token expires.
+7. Login as a member or CMS user and paste the returned access token into `memberAccessToken` or `cmsAccessToken`.
 
 The collection is written against the core service. Public authentication endpoints exercise the Redis-backed sliding-window rate limiter.
 

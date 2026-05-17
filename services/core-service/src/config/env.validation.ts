@@ -35,7 +35,17 @@ class CoreEnvironmentVariables {
   @Type(() => Number)
   @IsInt()
   @Min(1)
-  REDIS_TTL_SECONDS = 300;
+  STOCK_CATALOGUE_CACHE_TTL_SECONDS = 60;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  STOCK_PRICE_CACHE_TTL_SECONDS = 30;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  PORTFOLIO_CACHE_TTL_SECONDS = 30;
 
   @Type(() => Number)
   @IsInt()
@@ -72,14 +82,6 @@ class CoreEnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   JWT_ACCESS_EXPIRES_IN = '15m';
-
-  @IsString()
-  @MinLength(32)
-  JWT_REFRESH_SECRET!: string;
-
-  @IsString()
-  @IsNotEmpty()
-  JWT_REFRESH_EXPIRES_IN = '7d';
 
   @IsEmail()
   @IsOptional()

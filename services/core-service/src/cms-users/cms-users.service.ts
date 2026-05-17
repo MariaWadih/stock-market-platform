@@ -76,7 +76,7 @@ export class CmsUsersService implements OnModuleInit {
   async listCmsUsers() {
     return this.cmsUserModel
       .find()
-      .select('-passwordHash -refreshTokenHash')
+      .select('-passwordHash')
       .sort({ createdAt: -1 });
   }
 
