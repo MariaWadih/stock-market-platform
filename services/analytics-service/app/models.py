@@ -22,6 +22,8 @@ class PaginationQuery(BaseModel):
 
 
 class TradingVolumeQuery(PaginationQuery):
+    model_config = ConfigDict(populate_by_name=True)
+
     stock_id: str
     granularity: Granularity
     from_date: date = Field(alias="from")
@@ -35,6 +37,8 @@ class TradingVolumeQuery(PaginationQuery):
 
 
 class TopStocksQuery(PaginationQuery):
+    model_config = ConfigDict(populate_by_name=True)
+
     ticker: str | None = None
     from_date: date | None = Field(default=None, alias="from")
     to_date: date | None = Field(default=None, alias="to")
