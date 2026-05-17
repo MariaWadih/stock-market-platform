@@ -6,7 +6,6 @@ import type { AuthenticatedUser } from '../common/types/authenticated-user';
 import { AuthService } from './auth.service';
 import { ChangeCmsPasswordDto } from './dto/change-cms-password.dto';
 import { LoginDto } from './dto/login.dto';
-import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { RegisterMemberDto } from './dto/register-member.dto';
 import { SetPasswordDto } from './dto/set-password.dto';
 import { VerifyOtpDto } from './dto/verify-otp.dto';
@@ -43,12 +42,6 @@ export class AuthController {
   @UseGuards(AuthRateLimitGuard)
   loginCmsUser(@Body() dto: LoginDto) {
     return this.authService.loginCmsUser(dto);
-  }
-
-  @Post('auth/refresh')
-  @UseGuards(AuthRateLimitGuard)
-  refresh(@Body() dto: RefreshTokenDto) {
-    return this.authService.refresh(dto);
   }
 
   @Post('cms/auth/change-password')

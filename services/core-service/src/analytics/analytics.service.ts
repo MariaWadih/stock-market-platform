@@ -14,7 +14,7 @@ import { roundMoney } from '../common/utils/money.util';
 import { WithdrawalsService } from '../withdrawals/withdrawals.service';
 import { ActiveMembersQueryDto } from './dto/active-members-query.dto';
 import { AnalyticsPaginationQueryDto } from './dto/analytics-pagination-query.dto';
-import { AnalyticsGranularity } from './dto/trading-volume-query.dto';
+import { AnalyticsGranularity } from './enums/analytics-granularity.enum';
 import {
   NegativeWalletAlert,
   NegativeWalletAlertDocument,
