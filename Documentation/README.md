@@ -23,6 +23,8 @@ The collection is written against the core service. Public authentication endpoi
 
 Wallet deposits are Stripe-only. Use the checkout endpoint to create a Stripe session, then use Stripe CLI or Dashboard test webhooks to send `checkout.session.completed` to `/wallet/deposit/webhook`.
 
+Wallet deposits are Stripe-only. Use the checkout endpoint to create a Stripe session, then use Stripe CLI or Dashboard test webhooks to send `checkout.session.completed` to `/wallet/deposit/webhook`.
+
 ## Notification Testing
 
 The core service publishes RabbitMQ events for OTP delivery, wallet credit confirmations, trade execution confirmations, price alerts, and CMS account provisioning.
