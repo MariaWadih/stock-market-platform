@@ -1,3 +1,4 @@
+import asyncio
 from datetime import datetime, timedelta
 from typing import Annotated, Any
 
@@ -306,6 +307,13 @@ async def get_negative_wallet_alerts(
 async def refresh_negative_wallet_alerts(
     db: Annotated[AsyncIOMotorDatabase, Depends(get_database)],
 ) -> dict[str, Any]:
+    active_count = await refresh_negative_wallet_alert_documents(db)
+    return {"refreshed": True, "activeAlertCount": active_count}
+
+
+async def refresh_negative_wallet_alert_documents(
+    db: AsyncIOMotorDatabase,
+) -> int:
     detected_at = datetime.utcnow()
     negative_wallets = await db.wallets.find(
         {"balance": {"$lt": 0}},
@@ -333,7 +341,22 @@ async def refresh_negative_wallet_alerts(
             ]
         )
 
-    return {"refreshed": True, "activeAlertCount": len(negative_wallets)}
+    return len(negative_wallets)
+
+
+async def run_negative_wallet_refresh_scheduler(
+    db: AsyncIOMotorDatabase,
+) -> None:
+    while True:
+        now = datetime.now().astimezone()
+        tomorrow = now.date() + timedelta(days=1)
+        next_midnight = datetime.combine(
+            tomorrow,
+            datetime.min.time(),
+            tzinfo=now.tzinfo,
+        )
+        await asyncio.sleep((next_midnight - now).total_seconds())
+        await refresh_negative_wallet_alert_documents(db)
 
 
 async def list_negative_wallet_alerts(
