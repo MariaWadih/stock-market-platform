@@ -7292,6 +7292,56 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Analytics Service",
+      "item": [
+        {
+          "name": "Health",
+          "item": [
+            {
+              "name": "Analytics Health",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{analyticsBaseUrl}}/",
+                  "host": [
+                    "{{analyticsBaseUrl}}"
+                  ],
+                  "path": [
+                    ""
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{analyticsBaseUrl}}/",
+                      "host": [
+                        "{{analyticsBaseUrl}}"
+                      ],
+                      "path": [
+                        ""
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [],
+                  "cookie": [],
+                  "body": "{\n  \"status\": \"ok\",\n  \"service\": \"analytics-service\"\n}"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Analytics",
@@ -7307,9 +7357,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{coreBaseUrl}}/analytics/volume?stock_id={{stockId}}&granularity=day&from=2026-05-01&to=2026-05-31",
+                  "raw": "{{analyticsBaseUrl}}/analytics/volume?stock_id={{stockId}}&granularity=day&from=2026-05-01&to=2026-05-31&page=1&limit=20",
                   "host": [
-                    "{{coreBaseUrl}}"
+                    "{{analyticsBaseUrl}}"
                   ],
                   "path": [
                     "analytics",
@@ -7331,6 +7381,14 @@
                     {
                       "key": "to",
                       "value": "2026-05-31"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
                     }
                   ]
                 }
@@ -7347,9 +7405,9 @@
                       }
                     ],
                     "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/volume?stock_id={{stockId}}&granularity=day&from=2026-05-01&to=2026-05-31",
+                      "raw": "{{analyticsBaseUrl}}/analytics/volume?stock_id={{stockId}}&granularity=day&from=2026-05-01&to=2026-05-31&page=1&limit=20",
                       "host": [
-                        "{{coreBaseUrl}}"
+                        "{{analyticsBaseUrl}}"
                       ],
                       "path": [
                         "analytics",
@@ -7371,74 +7429,24 @@
                         {
                           "key": "to",
                           "value": "2026-05-31"
+                        },
+                        {
+                          "key": "page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20"
                         }
                       ]
                     }
                   },
                   "status": "OK",
                   "code": 200,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "230"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"e6-2n1RVKU5uYIUzUPC2MqlVIfSpjI\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 17 May 2026 13:50:25 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{\n    \"success\": true,\n    \"timestamp\": \"2026-05-17T13:50:25.698Z\",\n    \"path\": \"/analytics/volume?stock_id=6a045c72d6db7d858288a6b5&granularity=day&from=2026-05-01&to=2026-05-31\",\n    \"data\": [\n        {\n            \"sharesTraded\": 1,\n            \"date\": \"2026-05-15\",\n            \"totalValue\": 417.25\n        }\n    ]\n}"
-                },
-                {
-                  "name": "Error — invalid granularity",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/volume?granularity=week",
-                      "host": [
-                        "{{coreBaseUrl}}"
-                      ],
-                      "path": [
-                        "analytics",
-                        "volume"
-                      ],
-                      "query": [
-                        {
-                          "key": "granularity",
-                          "value": "week"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Bad Request",
-                  "code": 400,
-                  "_postman_previewlanguage": "Text",
+                  "_postman_previewlanguage": "json",
                   "header": [],
                   "cookie": [],
-                  "body": "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": [\"granularity must be one of the following values: day, month\"]\n}"
+                  "body": "{\n  \"page\": 1,\n  \"limit\": 20,\n  \"total\": 2,\n  \"totalPages\": 1,\n  \"data\": [\n    {\n      \"date\": \"2026-05-10\",\n      \"sharesTraded\": 7,\n      \"totalValue\": 1331.75\n    }\n  ]\n}"
                 }
               ]
             },
@@ -7453,9 +7461,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{coreBaseUrl}}/analytics/stocks/top?limit=5&page=1",
+                  "raw": "{{analyticsBaseUrl}}/analytics/stocks/top?page=1&limit=5",
                   "host": [
-                    "{{coreBaseUrl}}"
+                    "{{analyticsBaseUrl}}"
                   ],
                   "path": [
                     "analytics",
@@ -7464,12 +7472,12 @@
                   ],
                   "query": [
                     {
-                      "key": "limit",
-                      "value": "5"
-                    },
-                    {
                       "key": "page",
                       "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "5"
                     }
                   ]
                 }
@@ -7486,9 +7494,9 @@
                       }
                     ],
                     "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/stocks/top?limit=5&page=1",
+                      "raw": "{{analyticsBaseUrl}}/analytics/stocks/top?page=1&limit=5",
                       "host": [
-                        "{{coreBaseUrl}}"
+                        "{{analyticsBaseUrl}}"
                       ],
                       "path": [
                         "analytics",
@@ -7497,119 +7505,22 @@
                       ],
                       "query": [
                         {
-                          "key": "limit",
-                          "value": "5"
-                        },
-                        {
                           "key": "page",
                           "value": "1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "5"
                         }
                       ]
                     }
                   },
                   "status": "OK",
                   "code": 200,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "399"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"18f-SvIQ1hS41t7Hex0kRx4v4rU5JSs\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Fri, 15 May 2026 17:53:00 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
+                  "_postman_previewlanguage": "json",
+                  "header": [],
                   "cookie": [],
-                  "body": "{\n    \"success\": true,\n    \"timestamp\": \"2026-05-15T17:53:00.083Z\",\n    \"path\": \"/analytics/stocks/top?limit=5&page=1\",\n    \"data\": {\n        \"page\": 1,\n        \"limit\": 5,\n        \"total\": 2,\n        \"totalPages\": 1,\n        \"data\": [\n            {\n                \"ticker\": \"NVDA\",\n                \"tradeCount\": 2,\n                \"totalVolume\": 2,\n                \"stockId\": \"6a03812734e26be008702a3c\",\n                \"companyName\": \"Apple Inc. (Updated)\"\n            },\n            {\n                \"ticker\": \"AAPL\",\n                \"tradeCount\": 1,\n                \"totalVolume\": 1,\n                \"stockId\": \"6a045c72d6db7d858288a6b5\",\n                \"companyName\": \"Apple Inc.\"\n            }\n        ]\n    }\n}"
-                },
-                {
-                  "name": "Error — forbidden (support agent)",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "key": "Authorization",
-                        "value": "Bearer {{cmsAccessToken}}"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/stocks/top?limit=5&page=1",
-                      "host": [
-                        "{{coreBaseUrl}}"
-                      ],
-                      "path": [
-                        "analytics",
-                        "stocks",
-                        "top"
-                      ],
-                      "query": [
-                        {
-                          "key": "limit",
-                          "value": "5"
-                        },
-                        {
-                          "key": "page",
-                          "value": "1"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Forbidden",
-                  "code": 403,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "185"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"b9-K9lkpOS1UiTAeauBL/ol6EcF0B0\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Fri, 15 May 2026 17:54:42 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{\n    \"success\": false,\n    \"statusCode\": 403,\n    \"timestamp\": \"2026-05-15T17:54:42.657Z\",\n    \"path\": \"/analytics/stocks/top?limit=5&page=1\",\n    \"method\": \"GET\",\n    \"message\": \"Forbidden resource\",\n    \"error\": \"Forbidden\"\n}"
+                  "body": "{\n  \"page\": 1,\n  \"limit\": 5,\n  \"total\": 1,\n  \"totalPages\": 1,\n  \"data\": [\n    {\n      \"stockId\": \"{{stockId}}\",\n      \"ticker\": \"AAPL\",\n      \"companyName\": \"Apple Inc.\",\n      \"tradeCount\": 3,\n      \"totalVolume\": 12\n    }\n  ]\n}"
                 }
               ]
             },
@@ -7624,9 +7535,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{coreBaseUrl}}/analytics/aum",
+                  "raw": "{{analyticsBaseUrl}}/analytics/aum",
                   "host": [
-                    "{{coreBaseUrl}}"
+                    "{{analyticsBaseUrl}}"
                   ],
                   "path": [
                     "analytics",
@@ -7646,9 +7557,9 @@
                       }
                     ],
                     "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/aum",
+                      "raw": "{{analyticsBaseUrl}}/analytics/aum",
                       "host": [
-                        "{{coreBaseUrl}}"
+                        "{{analyticsBaseUrl}}"
                       ],
                       "path": [
                         "analytics",
@@ -7658,96 +7569,10 @@
                   },
                   "status": "OK",
                   "code": 200,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "103"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"67-qP/cC/3LcxeZCce+mn6/Fa2Vb0A\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 17 May 2026 13:51:27 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
+                  "_postman_previewlanguage": "json",
+                  "header": [],
                   "cookie": [],
-                  "body": "{\n    \"success\": true,\n    \"timestamp\": \"2026-05-17T13:51:27.115Z\",\n    \"path\": \"/analytics/aum\",\n    \"data\": {\n        \"totalAum\": 748\n    }\n}"
-                },
-                {
-                  "name": "Error — unauthorized",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "key": "Authorization",
-                        "value": "Bearer {{cmsAccessToken}}"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/aum",
-                      "host": [
-                        "{{coreBaseUrl}}"
-                      ],
-                      "path": [
-                        "analytics",
-                        "aum"
-                      ]
-                    }
-                  },
-                  "status": "Forbidden",
-                  "code": 403,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "163"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"a3-VQoYIvY5BTthjW872YcRHDz/qe8\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 17 May 2026 13:57:22 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{\n    \"success\": false,\n    \"statusCode\": 403,\n    \"timestamp\": \"2026-05-17T13:57:22.472Z\",\n    \"path\": \"/analytics/aum\",\n    \"method\": \"GET\",\n    \"message\": \"Forbidden resource\",\n    \"error\": \"Forbidden\"\n}"
+                  "body": "{\n  \"totalAum\": 5425.5\n}"
                 }
               ]
             },
@@ -7762,9 +7587,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{coreBaseUrl}}/analytics/members/active?days=30&limit=10",
+                  "raw": "{{analyticsBaseUrl}}/analytics/members/active?days=30&page=1&limit=10",
                   "host": [
-                    "{{coreBaseUrl}}"
+                    "{{analyticsBaseUrl}}"
                   ],
                   "path": [
                     "analytics",
@@ -7775,6 +7600,10 @@
                     {
                       "key": "days",
                       "value": "30"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
                     },
                     {
                       "key": "limit",
@@ -7795,9 +7624,9 @@
                       }
                     ],
                     "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/members/active?days=30&limit=10",
+                      "raw": "{{analyticsBaseUrl}}/analytics/members/active?days=30&page=1&limit=10",
                       "host": [
-                        "{{coreBaseUrl}}"
+                        "{{analyticsBaseUrl}}"
                       ],
                       "path": [
                         "analytics",
@@ -7810,72 +7639,8 @@
                           "value": "30"
                         },
                         {
-                          "key": "limit",
-                          "value": "10"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "199"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"c7-j7oOhXZyGGKdrfd0eLbg8JPV4p8\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 17 May 2026 13:51:56 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{\n    \"success\": true,\n    \"timestamp\": \"2026-05-17T13:51:56.000Z\",\n    \"path\": \"/analytics/members/active?days=30&limit=10\",\n    \"data\": [\n        {\n            \"tradeCount\": 3,\n            \"memberId\": \"6a037e5e34e26be008702a39\",\n            \"displayName\": \"Adam Haddad\"\n        }\n    ]\n}"
-                },
-                {
-                  "name": "Error — invalid days param",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "key": "Authorization",
-                        "value": "Bearer {{cmsAccessToken}}"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/members/active?days=0&limit=10",
-                      "host": [
-                        "{{coreBaseUrl}}"
-                      ],
-                      "path": [
-                        "analytics",
-                        "members",
-                        "active"
-                      ],
-                      "query": [
-                        {
-                          "key": "days",
-                          "value": "0"
+                          "key": "page",
+                          "value": "1"
                         },
                         {
                           "key": "limit",
@@ -7884,41 +7649,12 @@
                       ]
                     }
                   },
-                  "status": "Bad Request",
-                  "code": 400,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "204"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"cc-7imOyvgOfz4PC9Y5dxKY2LlqYD0\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 17 May 2026 13:52:56 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [],
                   "cookie": [],
-                  "body": "{\n    \"success\": false,\n    \"statusCode\": 400,\n    \"timestamp\": \"2026-05-17T13:52:56.493Z\",\n    \"path\": \"/analytics/members/active?days=0&limit=10\",\n    \"method\": \"GET\",\n    \"message\": [\n        \"days must not be less than 1\"\n    ],\n    \"error\": \"Bad Request\"\n}"
+                  "body": "{\n  \"page\": 1,\n  \"limit\": 10,\n  \"total\": 1,\n  \"totalPages\": 1,\n  \"data\": [\n    {\n      \"memberId\": \"{{memberId}}\",\n      \"displayName\": \"Adam Haddad\",\n      \"tradeCount\": 3\n    }\n  ]\n}"
                 }
               ]
             },
@@ -7933,13 +7669,23 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{coreBaseUrl}}/analytics/sectors",
+                  "raw": "{{analyticsBaseUrl}}/analytics/sectors?page=1&limit=20",
                   "host": [
-                    "{{coreBaseUrl}}"
+                    "{{analyticsBaseUrl}}"
                   ],
                   "path": [
                     "analytics",
                     "sectors"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
                   ]
                 }
               },
@@ -7955,108 +7701,32 @@
                       }
                     ],
                     "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/sectors",
+                      "raw": "{{analyticsBaseUrl}}/analytics/sectors?page=1&limit=20",
                       "host": [
-                        "{{coreBaseUrl}}"
+                        "{{analyticsBaseUrl}}"
                       ],
                       "path": [
                         "analytics",
                         "sectors"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20"
+                        }
                       ]
                     }
                   },
                   "status": "OK",
                   "code": 200,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "167"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"a7-IHSWvIV+KRQGe66q1hmPhIayf2k\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 17 May 2026 13:53:54 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
+                  "_postman_previewlanguage": "json",
+                  "header": [],
                   "cookie": [],
-                  "body": "{\n    \"success\": true,\n    \"timestamp\": \"2026-05-17T13:53:54.768Z\",\n    \"path\": \"/analytics/sectors\",\n    \"data\": [\n        {\n            \"sector\": \"Technology\",\n            \"totalCurrentValue\": 390.25,\n            \"percentageOfAum\": 52.17\n        }\n    ]\n}"
-                },
-                {
-                  "name": "Error — forbidden",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "key": "Authorization",
-                        "value": "Bearer {{cmsAccessToken}}"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/sectors",
-                      "host": [
-                        "{{coreBaseUrl}}"
-                      ],
-                      "path": [
-                        "analytics",
-                        "sectors"
-                      ]
-                    }
-                  },
-                  "status": "Forbidden",
-                  "code": 403,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "167"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"a7-EsIgk2d8w772IhB7/3U6G9R3yvw\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 17 May 2026 14:02:44 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{\n    \"success\": false,\n    \"statusCode\": 403,\n    \"timestamp\": \"2026-05-17T14:02:44.295Z\",\n    \"path\": \"/analytics/sectors\",\n    \"method\": \"GET\",\n    \"message\": \"Forbidden resource\",\n    \"error\": \"Forbidden\"\n}"
+                  "body": "{\n  \"page\": 1,\n  \"limit\": 20,\n  \"total\": 1,\n  \"totalPages\": 1,\n  \"data\": [\n    {\n      \"sector\": \"Technology\",\n      \"totalCurrentValue\": 390.25,\n      \"percentageOfAum\": 52.17\n    }\n  ]\n}"
                 }
               ]
             },
@@ -8071,9 +7741,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{coreBaseUrl}}/analytics/admin/summary",
+                  "raw": "{{analyticsBaseUrl}}/analytics/admin/summary",
                   "host": [
-                    "{{coreBaseUrl}}"
+                    "{{analyticsBaseUrl}}"
                   ],
                   "path": [
                     "analytics",
@@ -8087,11 +7757,16 @@
                   "name": "Success",
                   "originalRequest": {
                     "method": "GET",
-                    "header": [],
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{cmsAccessToken}}"
+                      }
+                    ],
                     "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/admin/summary",
+                      "raw": "{{analyticsBaseUrl}}/analytics/admin/summary",
                       "host": [
-                        "{{coreBaseUrl}}"
+                        "{{analyticsBaseUrl}}"
                       ],
                       "path": [
                         "analytics",
@@ -8102,68 +7777,10 @@
                   },
                   "status": "OK",
                   "code": 200,
-                  "_postman_previewlanguage": "Text",
+                  "_postman_previewlanguage": "json",
                   "header": [],
                   "cookie": [],
-                  "body": "{\n  \"success\": true,\n  \"data\": {\n    \"totalRegisteredMembers\": 3,\n    \"currentMonthMembers\": 2,\n    \"previousMonthMembers\": 1,\n    \"monthOverMonthGrowthRate\": 100,\n    \"pendingWithdrawalRequests\": 1,\n    \"negativeWalletAlertCount\": 0,\n    \"negativeWalletAlerts\": []\n  }\n}"
-                },
-                {
-                  "name": "Error — forbidden (analyst)",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "key": "Authorization",
-                        "value": "Bearer {{cmsAccessToken}}"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/admin/summary",
-                      "host": [
-                        "{{coreBaseUrl}}"
-                      ],
-                      "path": [
-                        "analytics",
-                        "admin",
-                        "summary"
-                      ]
-                    }
-                  },
-                  "status": "Forbidden",
-                  "code": 403,
-                  "_postman_previewlanguage": null,
-                  "header": [
-                    {
-                      "key": "X-Powered-By",
-                      "value": "Express"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json; charset=utf-8"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "173"
-                    },
-                    {
-                      "key": "ETag",
-                      "value": "W/\"ad-x0CjUUEaIHtqgDVvI8Bo/rErNQ8\""
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 17 May 2026 13:56:29 GMT"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=5"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{\n    \"success\": false,\n    \"statusCode\": 403,\n    \"timestamp\": \"2026-05-17T13:56:29.852Z\",\n    \"path\": \"/analytics/admin/summary\",\n    \"method\": \"GET\",\n    \"message\": \"Forbidden resource\",\n    \"error\": \"Forbidden\"\n}"
+                  "body": "{\n  \"totalRegisteredMembers\": 3,\n  \"currentMonthMembers\": 2,\n  \"previousMonthMembers\": 1,\n  \"monthOverMonthGrowthRate\": 100,\n  \"pendingWithdrawalRequests\": 1,\n  \"negativeWalletAlertCount\": 0,\n  \"negativeWalletAlerts\": []\n}"
                 }
               ]
             },
@@ -8178,65 +7795,138 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{coreBaseUrl}}/analytics/admin/negative-wallets",
+                  "raw": "{{analyticsBaseUrl}}/analytics/admin/negative-wallets?page=1&limit=20",
                   "host": [
-                    "{{coreBaseUrl}}"
+                    "{{analyticsBaseUrl}}"
                   ],
                   "path": [
                     "analytics",
                     "admin",
                     "negative-wallets"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
                   ]
                 }
               },
               "response": [
                 {
-                  "name": "Success — list refreshed nightly at midnight",
+                  "name": "Success",
                   "originalRequest": {
                     "method": "GET",
-                    "header": [],
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{cmsAccessToken}}"
+                      }
+                    ],
                     "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/admin/negative-wallets",
+                      "raw": "{{analyticsBaseUrl}}/analytics/admin/negative-wallets?page=1&limit=20",
                       "host": [
-                        "{{coreBaseUrl}}"
+                        "{{analyticsBaseUrl}}"
                       ],
                       "path": [
                         "analytics",
                         "admin",
                         "negative-wallets"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20"
+                        }
                       ]
                     }
                   },
                   "status": "OK",
                   "code": 200,
-                  "_postman_previewlanguage": "Text",
+                  "_postman_previewlanguage": "json",
                   "header": [],
                   "cookie": [],
-                  "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"memberId\": \"665000000000000000000003\",\n      \"balance\": -15.50,\n      \"detectedAt\": \"2026-05-10T00:00:00.000Z\",\n      \"isActive\": true,\n      \"member\": { \"fullName\": \"Test User\", \"email\": \"test@example.com\", \"status\": \"active\" }\n    }\n  ]\n}"
+                  "body": "{\n  \"page\": 1,\n  \"limit\": 20,\n  \"total\": 1,\n  \"totalPages\": 1,\n  \"data\": [\n    {\n      \"memberId\": \"{{memberId}}\",\n      \"walletId\": \"665000000000000000000601\",\n      \"balance\": -15.5,\n      \"detectedAt\": \"2026-05-17T00:00:00.000Z\",\n      \"isActive\": true,\n      \"member\": {\n        \"fullName\": \"Adam Haddad\",\n        \"email\": \"adam@example.com\",\n        \"status\": \"active\"\n      }\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Refresh Negative Wallet Alerts",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{cmsAccessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
                 },
+                "url": {
+                  "raw": "{{analyticsBaseUrl}}/analytics/admin/negative-wallets/refresh",
+                  "host": [
+                    "{{analyticsBaseUrl}}"
+                  ],
+                  "path": [
+                    "analytics",
+                    "admin",
+                    "negative-wallets",
+                    "refresh"
+                  ]
+                }
+              },
+              "response": [
                 {
-                  "name": "Error — forbidden (analyst)",
+                  "name": "Success",
                   "originalRequest": {
-                    "method": "GET",
-                    "header": [],
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{cmsAccessToken}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}"
+                    },
                     "url": {
-                      "raw": "{{coreBaseUrl}}/analytics/admin/negative-wallets",
+                      "raw": "{{analyticsBaseUrl}}/analytics/admin/negative-wallets/refresh",
                       "host": [
-                        "{{coreBaseUrl}}"
+                        "{{analyticsBaseUrl}}"
                       ],
                       "path": [
                         "analytics",
                         "admin",
-                        "negative-wallets"
+                        "negative-wallets",
+                        "refresh"
                       ]
                     }
                   },
-                  "status": "Forbidden",
-                  "code": 403,
-                  "_postman_previewlanguage": "Text",
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
                   "header": [],
                   "cookie": [],
-                  "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Forbidden resource\"\n}"
+                  "body": "{\n  \"refreshed\": true,\n  \"activeAlertCount\": 1\n}"
                 }
               ]
             }
@@ -8339,6 +8029,10 @@
     {
       "key": "stripeSignature",
       "value": ""
+    },
+    {
+      "key": "analyticsBaseUrl",
+      "value": "http://localhost:3002"
     }
   ]
 }
