@@ -1,7 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Channel, ChannelModel, connect } from 'amqplib';
-import { NotificationEvent } from './notification-event';
+import { NotificationEvent } from '../common/types/notification-event';
 
 @Injectable()
 export class NotificationsService implements OnModuleDestroy {

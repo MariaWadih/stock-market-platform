@@ -10,7 +10,7 @@ import * as bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
 import { Model } from 'mongoose';
 import { CmsRole } from '../common/enums/cms-role.enum';
-import { NotificationEventType } from '../notifications/notification-event';
+import { NotificationEventType } from '../common/types/notification-event';
 import { NotificationsService } from '../notifications/notifications.service';
 import { CreateCmsUserDto } from './dto/create-cms-user.dto';
 import { CmsUser, CmsUserDocument } from './schemas/cms-user.schema';

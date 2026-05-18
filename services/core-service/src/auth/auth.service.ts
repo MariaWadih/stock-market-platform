@@ -15,7 +15,7 @@ import { MemberStatus } from '../common/enums/member-status.enum';
 import { OtpPurpose } from '../common/enums/otp-purpose.enum';
 import { AuthenticatedUser } from '../common/types/authenticated-user';
 import { Member, MemberDocument } from '../members/schemas/member.schema';
-import { NotificationEventType } from '../notifications/notification-event';
+import { NotificationEventType } from '../common/types/notification-event';
 import { NotificationsService } from '../notifications/notifications.service';
 import { AuthResponseDto } from './dto/auth-response.dto';
 import { ChangeCmsPasswordDto } from './dto/change-cms-password.dto';

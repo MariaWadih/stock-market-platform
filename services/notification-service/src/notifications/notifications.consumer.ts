@@ -6,8 +6,8 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Channel, ChannelModel, ConsumeMessage, connect } from 'amqplib';
+import { NotificationEvent } from '../common/types/notification-event';
 import { EmailService } from './email.service';
-import { NotificationEvent } from './notification-event';
 
 @Injectable()
 export class NotificationsConsumer implements OnModuleInit, OnModuleDestroy {
