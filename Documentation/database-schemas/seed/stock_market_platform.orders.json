@@ -1,0 +1,70 @@
+[{
+  "_id": {
+    "$oid": "6a072c16af57455d6da1ca93"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "stockId": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "ticker": "AAPL",
+  "type": "buy",
+  "quantity": 1,
+  "price": 417.25,
+  "totalValue": 417.25,
+  "createdAt": {
+    "$date": "2026-05-15T14:22:14.333Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T14:22:14.333Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a072d85af57455d6da1ca96"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "ticker": "NVDA",
+  "type": "buy",
+  "quantity": 1,
+  "price": 215.25,
+  "totalValue": 215.25,
+  "createdAt": {
+    "$date": "2026-05-15T14:28:21.711Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T14:28:21.711Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a072dbaaf57455d6da1ca99"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "ticker": "NVDA",
+  "type": "sell",
+  "quantity": 1,
+  "price": 215.25,
+  "totalValue": 215.25,
+  "realizedProfitLoss": 0,
+  "createdAt": {
+    "$date": "2026-05-15T14:29:14.775Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T14:29:14.775Z"
+  },
+  "__v": 0
+}]

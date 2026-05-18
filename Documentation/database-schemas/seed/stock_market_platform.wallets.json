@@ -1,0 +1,54 @@
+[{
+  "_id": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "__v": 0,
+  "balance": -1692.25,
+  "createdAt": {
+    "$date": "2026-05-12T19:29:54.459Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-18T18:53:14.485Z"
+  },
+  "lastDepositAt": {
+    "$date": "2026-05-15T11:24:23.811Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6a06ff9670ea392158946540"
+  },
+  "memberId": {
+    "$oid": "6a044b999aa241aa64ba8f89"
+  },
+  "__v": 0,
+  "balance": 0,
+  "createdAt": {
+    "$date": "2026-05-15T11:12:22.018Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T11:27:15.966Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6a0a30fcd79fb5d38d863d23"
+  },
+  "memberId": {
+    "$oid": "6a0442f99aa241aa64ba8f87"
+  },
+  "__v": 0,
+  "balance": 1000,
+  "createdAt": {
+    "$date": "2026-05-17T21:19:56.075Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T21:37:07.773Z"
+  },
+  "lastDepositAt": {
+    "$date": "2026-05-17T21:36:22.355Z"
+  }
+}]

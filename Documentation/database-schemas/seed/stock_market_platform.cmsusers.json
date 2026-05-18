@@ -1,0 +1,57 @@
+[{
+  "_id": {
+    "$oid": "6a037bec34e26be008702a38"
+  },
+  "fullName": "System Administrator",
+  "email": "admin@example.com",
+  "role": "administrator",
+  "passwordHash": "$2b$12$1qaB4nEnBUniiksCaiOL8eAa4rDBTyZ6anVwiXDwh6W8iS4jL8xX6",
+  "mustChangePassword": false,
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-05-12T19:13:48.918Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T17:52:46.840Z"
+  },
+  "__v": 0,
+  "refreshTokenHash": "$2b$12$PyF8fT9luqnFszJy1alQ6.FYB.uBuR1WVeDnw8WvoGNV1GJHLtVdi"
+},
+{
+  "_id": {
+    "$oid": "6a0380be34e26be008702a3b"
+  },
+  "fullName": "Leila Nassour",
+  "email": "leila@example.com",
+  "role": "analyst",
+  "passwordHash": "$2b$12$dVcpX8V4EdNp4DUyxyFGvu08eiLcHi7mopKdey5RO.xHyEHvPrtb2",
+  "mustChangePassword": false,
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-05-12T19:34:22.959Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T11:51:21.819Z"
+  },
+  "__v": 0,
+  "refreshTokenHash": "$2b$12$oclhx8ij3kOLfGxBP54MX.krV1iPdX.uF0ITgrFZFPe8sJymYw.1G"
+},
+{
+  "_id": {
+    "$oid": "6a0441d49aa241aa64ba8f86"
+  },
+  "fullName": "Support Agent",
+  "email": "support@example.com",
+  "role": "support_agent",
+  "passwordHash": "$2b$12$kr/olNnhVAmAjRcWnKlXIecewv6xwEEf.di4By76Epp7j.S1saMJ.",
+  "mustChangePassword": false,
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-05-13T09:18:12.623Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T20:39:07.926Z"
+  },
+  "__v": 0,
+  "refreshTokenHash": "$2b$12$4ZdJ6dAuHOaL1g8rBw2SlebqwHcsKyO1RAccTlguYyskBVW388yga"
+}]

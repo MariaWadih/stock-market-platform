@@ -1,0 +1,75 @@
+[{
+  "_id": {
+    "$oid": "6a0707de5946aab5ccbaab14"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "adjustedBy": {
+    "$oid": "6a037bec34e26be008702a38"
+  },
+  "previousBalance": 1000,
+  "adjustmentAmount": 25,
+  "newBalance": 1025,
+  "justification": "Correction for payment reconciliation error on 2026-05-08.",
+  "createdAt": {
+    "$date": "2026-05-15T11:47:42.454Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T11:47:42.454Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a09d91f236c82b16b5d03c9"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "adjustedBy": {
+    "$oid": "6a037bec34e26be008702a38"
+  },
+  "previousBalance": 357.75,
+  "adjustmentAmount": -2025,
+  "newBalance": -1667.25,
+  "justification": "Testing negative wallet alert detection.",
+  "createdAt": {
+    "$date": "2026-05-17T15:05:03.809Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T15:05:03.809Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0a2c3b285de9f0bf4c6892"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "adjustedBy": {
+    "$oid": "6a037bec34e26be008702a38"
+  },
+  "previousBalance": -1667.25,
+  "adjustmentAmount": -25,
+  "newBalance": -1692.25,
+  "justification": "testing.",
+  "createdAt": {
+    "$date": "2026-05-17T20:59:39.805Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T20:59:39.805Z"
+  },
+  "__v": 0
+}]

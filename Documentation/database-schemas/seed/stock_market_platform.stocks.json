@@ -1,0 +1,72 @@
+[{
+  "_id": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "ticker": "NVDA",
+  "companyName": "Apple Inc. (Updated)",
+  "sector": "Technology",
+  "currentPrice": 215.25,
+  "description": "Updated description.",
+  "isListed": true,
+  "createdAt": {
+    "$date": "2026-05-12T19:36:07.131Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-14T15:31:01.304Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "ticker": "AAPL",
+  "companyName": "Apple Inc.",
+  "sector": "Technology",
+  "currentPrice": 390.25,
+  "description": "Apple designs consumer electronics, software, and cloud services.",
+  "isListed": true,
+  "createdAt": {
+    "$date": "2026-05-13T11:11:46.637Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T13:47:52.105Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0482d43262a88767cc678f"
+  },
+  "ticker": "TSLA",
+  "companyName": "Tesla Inc.",
+  "sector": "Automotive",
+  "currentPrice": 217.25,
+  "description": "Tesla manufactures electric vehicles and energy storage solutions.",
+  "isListed": false,
+  "createdAt": {
+    "$date": "2026-05-13T13:55:32.713Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T21:26:08.280Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0742f7af57455d6da1caa0"
+  },
+  "ticker": "MSFT",
+  "companyName": "Microsoft Corporation",
+  "sector": "Technology",
+  "currentPrice": 438.12,
+  "description": "Microsoft develops software, cloud computing services, AI platforms, and enterprise solutions.",
+  "isListed": true,
+  "createdAt": {
+    "$date": "2026-05-15T15:59:51.861Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T15:59:51.861Z"
+  },
+  "__v": 0
+}]

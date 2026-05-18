@@ -1,0 +1,76 @@
+[{
+  "_id": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "fullName": "Adam Haddad",
+  "email": "adam@example.com",
+  "nationalId": "LBN-1990-0001",
+  "dateOfBirth": {
+    "$date": "1990-05-15T00:00:00.000Z"
+  },
+  "referralCode": "2184F9FE0E",
+  "isEmailVerified": true,
+  "hasFundedWallet": true,
+  "identityVerificationStatus": "approved",
+  "status": "active",
+  "createdAt": {
+    "$date": "2026-05-12T19:24:14.404Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T07:25:31.645Z"
+  },
+  "__v": 0,
+  "passwordHash": "$2b$12$EibhOTvrC9jgR32MJEnrI.yCC6mC.hidEs5NpNf7E24P0meN7BqD.",
+  "address": "Beirut, Lebanon",
+  "phoneNumber": "+961 71 000 000",
+  "profileCompletedAt": {
+    "$date": "2026-05-13T14:00:11.066Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6a0442f99aa241aa64ba8f87"
+  },
+  "fullName": "Maria Wadih",
+  "email": "maria@example.com",
+  "nationalId": "LBN-1990-0002",
+  "dateOfBirth": {
+    "$date": "2003-02-03T00:00:00.000Z"
+  },
+  "referralCode": "5C81A8ADD7",
+  "isEmailVerified": true,
+  "hasFundedWallet": true,
+  "identityVerificationStatus": "pending",
+  "status": "active",
+  "createdAt": {
+    "$date": "2026-05-13T09:23:05.121Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T21:36:22.361Z"
+  },
+  "__v": 0,
+  "passwordHash": "$2b$12$MGOP5NE699TfM1A8DtNHa.VAeOdXBMwCr.PU.FwTgY5QgLJwVGyt2"
+},
+{
+  "_id": {
+    "$oid": "6a044b999aa241aa64ba8f89"
+  },
+  "fullName": "Maria Wadih",
+  "email": "maria2@example.com",
+  "nationalId": "LBN-1990-0003",
+  "dateOfBirth": {
+    "$date": "2005-02-03T00:00:00.000Z"
+  },
+  "referralCode": "76D33E5B88",
+  "isEmailVerified": false,
+  "hasFundedWallet": false,
+  "identityVerificationStatus": "pending",
+  "status": "active",
+  "createdAt": {
+    "$date": "2026-05-13T09:59:53.917Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T10:57:17.116Z"
+  },
+  "__v": 0
+}]

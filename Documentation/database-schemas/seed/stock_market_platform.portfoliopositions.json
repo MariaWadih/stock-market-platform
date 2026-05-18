@@ -1,0 +1,21 @@
+[{
+  "_id": {
+    "$oid": "6a072c16af57455d6da1ca94"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "stockId": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "ticker": "AAPL",
+  "quantity": 1,
+  "averagePrice": 417.25,
+  "createdAt": {
+    "$date": "2026-05-15T14:22:14.354Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T14:22:14.354Z"
+  },
+  "__v": 0
+}]

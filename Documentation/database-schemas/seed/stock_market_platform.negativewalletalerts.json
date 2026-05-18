@@ -1,0 +1,22 @@
+[{
+  "_id": {
+    "$oid": "6a0a2d4c1f18426f8352d83d"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "balance": -1692.25,
+  "detectedAt": {
+    "$date": "2026-05-17T21:04:12.844Z"
+  },
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-05-17T21:04:12.844Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T21:04:12.844Z"
+  }
+}]
