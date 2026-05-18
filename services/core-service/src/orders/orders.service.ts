@@ -12,7 +12,7 @@ import { TransactionType } from '../common/enums/transaction-type.enum';
 import { AuthenticatedUser } from '../common/types/authenticated-user';
 import { roundMoney } from '../common/utils/money.util';
 import { Member, MemberDocument } from '../members/schemas/member.schema';
-import { NotificationEventType } from '../notifications/notification-event';
+import { NotificationEventType } from '../common/types/notification-event';
 import { NotificationsService } from '../notifications/notifications.service';
 import { PortfolioService } from '../portfolio/portfolio.service';
 import {
