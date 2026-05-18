@@ -1,0 +1,220 @@
+[{
+  "_id": {
+    "$oid": "6a03812734e26be008702a3d"
+  },
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "ticker": "NVDA",
+  "price": 900,
+  "recordedAt": {
+    "$date": "2026-05-12T19:36:07.132Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-12T19:36:07.133Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-12T19:36:07.133Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a045c72d6db7d858288a6b6"
+  },
+  "stockId": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "ticker": "AAPL",
+  "price": 212.45,
+  "recordedAt": {
+    "$date": "2026-05-13T11:11:46.643Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-13T11:11:46.644Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T11:11:46.644Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0480463262a88767cc678e"
+  },
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "ticker": "NVDA",
+  "price": 215.25,
+  "recordedAt": {
+    "$date": "2026-05-13T13:44:38.617Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-13T13:44:38.619Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T13:44:38.619Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0482d43262a88767cc6790"
+  },
+  "stockId": {
+    "$oid": "6a0482d43262a88767cc678f"
+  },
+  "ticker": "TSLA",
+  "price": 178.3,
+  "recordedAt": {
+    "$date": "2026-05-13T13:55:32.715Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-13T13:55:32.716Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T13:55:32.716Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a04ec709cad81d31191c8c8"
+  },
+  "stockId": {
+    "$oid": "6a0482d43262a88767cc678f"
+  },
+  "ticker": "TSLA",
+  "price": 217.25,
+  "recordedAt": {
+    "$date": "2026-05-13T21:26:08.283Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-13T21:26:08.284Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T21:26:08.284Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a04edcb9cad81d31191c8c9"
+  },
+  "stockId": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "ticker": "AAPL",
+  "price": 317.25,
+  "recordedAt": {
+    "$date": "2026-05-13T21:31:55.761Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-13T21:31:55.761Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T21:31:55.761Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a04ef1654fa86e39db4fd54"
+  },
+  "stockId": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "ticker": "AAPL",
+  "price": 417.25,
+  "recordedAt": {
+    "$date": "2026-05-13T21:37:26.309Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-13T21:37:26.310Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T21:37:26.310Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a05ea86435c14a012216c24"
+  },
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "ticker": "NVDA",
+  "price": 315.25,
+  "recordedAt": {
+    "$date": "2026-05-14T15:30:14.836Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-14T15:30:14.838Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-14T15:30:14.838Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a05eab5435c14a012216c25"
+  },
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "ticker": "NVDA",
+  "price": 215.25,
+  "recordedAt": {
+    "$date": "2026-05-14T15:31:01.306Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-14T15:31:01.306Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-14T15:31:01.306Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0742f7af57455d6da1caa1"
+  },
+  "stockId": {
+    "$oid": "6a0742f7af57455d6da1caa0"
+  },
+  "ticker": "MSFT",
+  "price": 438.12,
+  "recordedAt": {
+    "$date": "2026-05-15T15:59:51.874Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-15T15:59:51.875Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T15:59:51.875Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a09c708b61403ce42df4beb"
+  },
+  "stockId": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "ticker": "AAPL",
+  "price": 390.25,
+  "recordedAt": {
+    "$date": "2026-05-17T13:47:52.119Z"
+  },
+  "createdAt": {
+    "$date": "2026-05-17T13:47:52.120Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T13:47:52.120Z"
+  },
+  "__v": 0
+}]

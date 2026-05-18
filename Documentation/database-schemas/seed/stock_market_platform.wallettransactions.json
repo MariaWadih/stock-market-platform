@@ -1,0 +1,344 @@
+[{
+  "_id": {
+    "$oid": "6a044f7760137317b4181583"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "deposit",
+  "status": "pending",
+  "amount": 1000,
+  "description": "Stripe Checkout wallet deposit",
+  "paymentProvider": "stripe",
+  "providerTransactionId": "cs_test_a17cTH9DMhf41JujKPit5fZRH4l5f5Xh8l4l45FWiTWHPXOZNEYT047nKy",
+  "createdAt": {
+    "$date": "2026-05-13T10:16:23.104Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T10:16:23.104Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a04527fd6db7d858288a6b4"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "deposit",
+  "status": "pending",
+  "amount": 1000,
+  "description": "Stripe Checkout wallet deposit",
+  "paymentProvider": "stripe",
+  "providerTransactionId": "cs_test_a1ifj7pPiDeib8ZNacBXLjJOXUu8gvSEDDfqUXMpdCZjR14iDaxs4LnfSA",
+  "createdAt": {
+    "$date": "2026-05-13T10:29:19.686Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-13T10:29:19.686Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0700158685fa1cd93227a0"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "deposit",
+  "status": "pending",
+  "amount": 1000,
+  "description": "Stripe Checkout wallet deposit",
+  "paymentProvider": "stripe",
+  "providerTransactionId": "cs_test_a1T2egV6jnWK4zVVwYRKzQw2XD4tA91Bhfv2NOihy5qSSaSBeJqrVLTlf9",
+  "createdAt": {
+    "$date": "2026-05-15T11:14:29.472Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T11:14:29.472Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0702465946aab5ccbaab13"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "deposit",
+  "status": "completed",
+  "amount": 1000,
+  "description": "Stripe Checkout wallet deposit",
+  "paymentProvider": "stripe",
+  "providerTransactionId": "cs_test_a1kQ29qoUJrSYIIztCpvlBX1wO0r6AYRgHbNBcifts2V7W38yRlQmps9ID",
+  "createdAt": {
+    "$date": "2026-05-15T11:23:50.556Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T11:24:23.808Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0707de5946aab5ccbaab15"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "manual_adjustment",
+  "status": "completed",
+  "amount": 25,
+  "description": "Correction for payment reconciliation error on 2026-05-08.",
+  "createdAt": {
+    "$date": "2026-05-15T11:47:42.472Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T11:47:42.472Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a072c16af57455d6da1ca95"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "buy",
+  "status": "completed",
+  "amount": 417.25,
+  "description": "Bought 1 shares of AAPL",
+  "stockId": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "orderId": {
+    "$oid": "6a072c16af57455d6da1ca93"
+  },
+  "createdAt": {
+    "$date": "2026-05-15T14:22:14.360Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T14:22:14.360Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a072d85af57455d6da1ca98"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "buy",
+  "status": "completed",
+  "amount": 215.25,
+  "description": "Bought 1 shares of NVDA",
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "orderId": {
+    "$oid": "6a072d85af57455d6da1ca96"
+  },
+  "createdAt": {
+    "$date": "2026-05-15T14:28:21.715Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T14:28:21.715Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a072dbaaf57455d6da1ca9b"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "sell",
+  "status": "completed",
+  "amount": 215.25,
+  "description": "Sold 1 shares of NVDA",
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "orderId": {
+    "$oid": "6a072dbaaf57455d6da1ca99"
+  },
+  "createdAt": {
+    "$date": "2026-05-15T14:29:14.789Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T14:29:14.789Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a09bd44b61403ce42df4be7"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "withdrawal",
+  "status": "completed",
+  "amount": 250,
+  "description": "Withdrawal approved",
+  "withdrawalRequestId": {
+    "$oid": "6a09bd44b61403ce42df4be6"
+  },
+  "createdAt": {
+    "$date": "2026-05-17T13:06:12.591Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T13:10:12.602Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a09c3d2b61403ce42df4bea"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "withdrawal",
+  "status": "rejected",
+  "amount": 50,
+  "description": "Withdrawal rejected: Bank account details could not be verified.",
+  "withdrawalRequestId": {
+    "$oid": "6a09c3d2b61403ce42df4be9"
+  },
+  "createdAt": {
+    "$date": "2026-05-17T13:34:10.488Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T13:41:14.007Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a09d91f236c82b16b5d03ca"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "manual_adjustment",
+  "status": "completed",
+  "amount": 2025,
+  "description": "Testing negative wallet alert detection.",
+  "createdAt": {
+    "$date": "2026-05-17T15:05:03.845Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T15:05:03.845Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0a2c3b285de9f0bf4c6893"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "walletId": {
+    "$oid": "6a037fb296d5683e18498953"
+  },
+  "type": "manual_adjustment",
+  "status": "completed",
+  "amount": 25,
+  "description": "testing.",
+  "createdAt": {
+    "$date": "2026-05-17T20:59:39.811Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T20:59:39.811Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0a30fd4c1ff4cef063c418"
+  },
+  "memberId": {
+    "$oid": "6a0442f99aa241aa64ba8f87"
+  },
+  "walletId": {
+    "$oid": "6a0a30fcd79fb5d38d863d23"
+  },
+  "type": "deposit",
+  "status": "pending",
+  "amount": 1000,
+  "description": "Stripe Checkout wallet deposit",
+  "paymentProvider": "stripe",
+  "providerTransactionId": "cs_test_a1Ecn8Pva5RIEzOjU91CK4EONnsXwYmxjHZYr4zzdCEB0K4fNhc7Gb42YI",
+  "createdAt": {
+    "$date": "2026-05-17T21:19:57.361Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T21:19:57.361Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a0a34b64c1ff4cef063c419"
+  },
+  "memberId": {
+    "$oid": "6a0442f99aa241aa64ba8f87"
+  },
+  "walletId": {
+    "$oid": "6a0a30fcd79fb5d38d863d23"
+  },
+  "type": "deposit",
+  "status": "completed",
+  "amount": 1000,
+  "description": "Stripe Checkout wallet deposit",
+  "paymentProvider": "stripe",
+  "providerTransactionId": "cs_test_a1vl3alPnPhTpgwdNCZcvyd3AQpJMKKOlpN9jgKzHbpYSIUftmaeByeuQT",
+  "createdAt": {
+    "$date": "2026-05-17T21:35:50.707Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T21:36:22.349Z"
+  },
+  "__v": 0
+}]

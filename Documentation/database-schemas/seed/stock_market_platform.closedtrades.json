@@ -1,0 +1,27 @@
+[{
+  "_id": {
+    "$oid": "6a072dbaaf57455d6da1ca9a"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "orderId": {
+    "$oid": "6a072dbaaf57455d6da1ca99"
+  },
+  "ticker": "NVDA",
+  "quantity": 1,
+  "averagePurchasePrice": 215.25,
+  "sellPrice": 215.25,
+  "totalValue": 215.25,
+  "realizedProfitLoss": 0,
+  "createdAt": {
+    "$date": "2026-05-15T14:29:14.781Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T14:29:14.781Z"
+  },
+  "__v": 0
+}]

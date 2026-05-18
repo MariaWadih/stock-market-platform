@@ -1,0 +1,63 @@
+[{
+  "_id": {
+    "$oid": "6a06fba48685fa1cd932279d"
+  },
+  "memberId": {
+    "$oid": "6a044b999aa241aa64ba8f89"
+  },
+  "changedBy": {
+    "$oid": "6a037bec34e26be008702a38"
+  },
+  "fromStatus": "active",
+  "toStatus": "suspended",
+  "reason": "Suspicious trading activity detected during compliance review.",
+  "createdAt": {
+    "$date": "2026-05-15T10:55:32.500Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T10:55:32.500Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a06fc0d8685fa1cd932279e"
+  },
+  "memberId": {
+    "$oid": "6a044b999aa241aa64ba8f89"
+  },
+  "changedBy": {
+    "$oid": "6a037bec34e26be008702a38"
+  },
+  "fromStatus": "suspended",
+  "toStatus": "active",
+  "reason": "Compliance review completed, no violations found.",
+  "createdAt": {
+    "$date": "2026-05-15T10:57:17.117Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T10:57:17.117Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a06fc538685fa1cd932279f"
+  },
+  "memberId": {
+    "$oid": "6a044b999aa241aa64ba8f89"
+  },
+  "changedBy": {
+    "$oid": "6a037bec34e26be008702a38"
+  },
+  "fromStatus": "active",
+  "toStatus": "active",
+  "reason": "Compliance review completed, no violations found.",
+  "createdAt": {
+    "$date": "2026-05-15T10:58:27.360Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T10:58:27.360Z"
+  },
+  "__v": 0
+}]

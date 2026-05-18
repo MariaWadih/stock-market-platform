@@ -1,0 +1,47 @@
+[{
+  "_id": {
+    "$oid": "6a09bd44b61403ce42df4be6"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "amount": 250,
+  "status": "approved",
+  "createdAt": {
+    "$date": "2026-05-17T13:06:12.560Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T13:10:12.595Z"
+  },
+  "__v": 0,
+  "reviewedAt": {
+    "$date": "2026-05-17T13:10:12.594Z"
+  },
+  "reviewedBy": {
+    "$oid": "6a037bec34e26be008702a38"
+  }
+},
+{
+  "_id": {
+    "$oid": "6a09c3d2b61403ce42df4be9"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "amount": 50,
+  "status": "rejected",
+  "createdAt": {
+    "$date": "2026-05-17T13:34:10.475Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T13:41:13.992Z"
+  },
+  "__v": 0,
+  "rejectionReason": "Bank account details could not be verified.",
+  "reviewedAt": {
+    "$date": "2026-05-17T13:41:13.992Z"
+  },
+  "reviewedBy": {
+    "$oid": "6a037bec34e26be008702a38"
+  }
+}]
