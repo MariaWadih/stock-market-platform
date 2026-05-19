@@ -12,7 +12,7 @@ import { TransactionStatus } from '../common/enums/transaction-status.enum';
 import { TransactionType } from '../common/enums/transaction-type.enum';
 import { AuthenticatedUser } from '../common/types/authenticated-user';
 import { Member, MemberDocument } from '../members/schemas/member.schema';
-import { NotificationEventType } from '../notifications/notification-event';
+import { NotificationEventType } from '../common/types/notification-event';
 import { NotificationsService } from '../notifications/notifications.service';
 import { DepositDto } from './dto/deposit.dto';
 import { ManualWalletAdjustmentDto } from './dto/manual-wallet-adjustment.dto';

@@ -13,7 +13,7 @@ import { TransactionType } from '../common/enums/transaction-type.enum';
 import { WithdrawalStatus } from '../common/enums/withdrawal-status.enum';
 import { AuthenticatedUser } from '../common/types/authenticated-user';
 import { Member, MemberDocument } from '../members/schemas/member.schema';
-import { NotificationEventType } from '../notifications/notification-event';
+import { NotificationEventType } from '../common/types/notification-event';
 import { NotificationsService } from '../notifications/notifications.service';
 import {
   WalletTransaction,

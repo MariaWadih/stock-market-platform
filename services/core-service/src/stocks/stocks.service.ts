@@ -8,7 +8,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { RedisCacheService } from '../common/cache/redis-cache.service';
 import { Member, MemberDocument } from '../members/schemas/member.schema';
-import { NotificationEventType } from '../notifications/notification-event';
+import { NotificationEventType } from '../common/types/notification-event';
 import { NotificationsService } from '../notifications/notifications.service';
 import {
   PriceAlert,

@@ -1,0 +1,45 @@
+[{
+  "_id": {
+    "$oid": "6a073b86af57455d6da1ca9c"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "stockId": {
+    "$oid": "6a03812734e26be008702a3c"
+  },
+  "ticker": "NVDA",
+  "thresholdPrice": 195,
+  "isTriggered": false,
+  "createdAt": {
+    "$date": "2026-05-15T15:28:06.790Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-15T15:28:06.790Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a09c25bb61403ce42df4be8"
+  },
+  "memberId": {
+    "$oid": "6a037e5e34e26be008702a39"
+  },
+  "stockId": {
+    "$oid": "6a045c72d6db7d858288a6b5"
+  },
+  "ticker": "AAPL",
+  "thresholdPrice": 395,
+  "isTriggered": true,
+  "createdAt": {
+    "$date": "2026-05-17T13:27:55.834Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-17T13:47:52.138Z"
+  },
+  "__v": 0,
+  "triggeredAt": {
+    "$date": "2026-05-17T13:47:52.138Z"
+  }
+}]
