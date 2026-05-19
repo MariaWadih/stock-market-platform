@@ -13,6 +13,8 @@ Local infrastructure expected:
 - RabbitMQ on `localhost:5672`
 - Gmail account with an app password for transactional email delivery
 
+Copy `.env.example` to each service `.env` file as needed before starting the services. The shared example includes the core service, analytics service, notification service, MongoDB, Redis, RabbitMQ, JWT, Gmail, Stripe, cache, and rate-limit settings.
+
 ## Run Locally
 
 Install dependencies for each service:
