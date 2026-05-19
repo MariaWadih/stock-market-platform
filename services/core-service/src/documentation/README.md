@@ -4,9 +4,9 @@ This folder contains the required submission documentation for the Stock Market 
 
 ## Contents
 
-- `.env.example`: environment variable template for the core service, analytics service, and notification service.
+- `../../../../.env.example`: environment variable template for the core service, analytics service, and notification service.
 - `database-schemas/core-service-schemas.json`: documented MongoDB collections, fields, and indexes.
-- `seed-data/core-service-seed-data.json`: sample data for end-to-end local testing.
+- `database-schemas/seed/`: sample MongoDB collection exports for end-to-end local testing.
 - `postman/Stock Market Platform.postman_collection.json`: Postman collection organized by service and domain, with saved success/error examples.
 
 ## Local Test Order
